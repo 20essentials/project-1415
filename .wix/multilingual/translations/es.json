@@ -600,6 +600,7 @@
   "services.pay-note": "Se paga en el taller — no hace falta pago en línea.",
   "services.payment.book-and-pay": "Reservar y pagar",
   "services.payment.checkout-unavailable": "El pago online no está disponible en este momento.",
+  "services.payment.offline-unavailable": "El pago online no está disponible y este taller no se puede pagar en el sitio. Contáctanos para completar la reserva.",
   "services.payment.pay-offline": "Reservar (pagar en el taller)",
   "services.payment.redirecting": "Redirigiendo…",
   "services.retry": "Reintentar",

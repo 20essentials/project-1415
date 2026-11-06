@@ -619,6 +619,7 @@
   "services.pay-note": "Pay at the workshop — no online payment needed.",
   "services.payment.book-and-pay": "Book & pay",
   "services.payment.checkout-unavailable": "Online checkout isn’t available right now.",
+  "services.payment.offline-unavailable": "Online checkout isn’t available and this workshop can’t be paid on site. Please contact us to book.",
   "services.payment.pay-offline": "Reserve (pay on site)",
   "services.payment.redirecting": "Redirecting…",
   "services.retry": "Try again",

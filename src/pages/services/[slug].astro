@@ -176,8 +176,9 @@ const relatedWorkshops = otherWorkshops.filter((candidate) => candidate.id !== w
             timeZone={SITE_TIMEZONE}
             locale={currentLanguage()}
             fields={bookingFields}
-            labels={{ ...bookingLabels, submitOnline: t('services.payment.book-and-pay'), submittingOnline: t('services.payment.redirecting'), checkoutUnavailable: t('services.payment.checkout-unavailable'), payOffline: t('services.payment.pay-offline'), cancelledBanner: t('services.cancelled-banner'), retryBooking: t('services.retry-booking') }}
-            allowOnlinePayment={true}
+            labels={{ ...bookingLabels, submitOnline: t('services.payment.book-and-pay'), submittingOnline: t('services.payment.redirecting'), checkoutUnavailable: t('services.payment.checkout-unavailable'), offlineUnavailable: t('services.payment.offline-unavailable'), payOffline: t('services.payment.pay-offline'), cancelledBanner: t('services.cancelled-banner'), retryBooking: t('services.retry-booking') }}
+            allowOnlinePayment={workshop.paymentOptions.online}
+            allowOfflinePayment={workshop.paymentOptions.inPerson}
           />
           {
             relatedWorkshops.length > 0 && (

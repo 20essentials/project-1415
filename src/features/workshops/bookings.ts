@@ -20,6 +20,7 @@ export interface Workshop {
   price: { amount: string; currency: string } | null;
   primaryResourceType: string | null;
   image: { id: string; url: string; alt: string | null } | null;
+  paymentOptions: { online: boolean; inPerson: boolean };
   aliases: string[];
 }
 
@@ -57,7 +58,11 @@ export interface BookingReceipt {
   localEndDate: string;
 }
 
-export type WorkshopBookingCode = 'INVALID_INPUT' | 'NOT_FOUND' | 'SLOT_UNAVAILABLE';
+export type WorkshopBookingCode =
+  | 'INVALID_INPUT'
+  | 'NOT_FOUND'
+  | 'SLOT_UNAVAILABLE'
+  | 'PAYMENT_REQUIRED';
 
 export class WorkshopBookingError extends Error {
   constructor(
@@ -136,6 +141,11 @@ export async function listWorkshops(): Promise<Workshop[]> {
           aliases: (service.supportedSlugs ?? [])
             .map((candidate) => candidate.name)
             .filter((name): name is string => Boolean(name) && name !== slug),
+          // Fail-safe: missing config means no payment is confirmed possible → block OFFLINE.
+          paymentOptions: {
+            online: service.payment?.options?.online === true,
+            inPerson: service.payment?.options?.inPerson === true,
+          },
         };
       })
       .filter((workshop): workshop is Workshop => workshop !== null);
@@ -260,6 +270,12 @@ export async function createWorkshopBooking(
   if (!workshop) throw new WorkshopBookingError('NOT_FOUND', 'Unknown service');
 
   const paymentOption = input.paymentOption === 'ONLINE' ? 'ONLINE' : 'OFFLINE';
+  if (paymentOption === 'OFFLINE' && !workshop.paymentOptions.inPerson) {
+    throw new WorkshopBookingError(
+      'PAYMENT_REQUIRED',
+      'This service does not accept on-site payment',
+    );
+  }
 
   const date = input.localStartDate.slice(0, 10);
   const slots = await resolveAvailableSlots(workshop, date);

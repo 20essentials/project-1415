@@ -600,6 +600,7 @@
   "services.pay-note": "Si paga in sede — nessun pagamento online.",
   "services.payment.book-and-pay": "Prenota e paga",
   "services.payment.checkout-unavailable": "Il pagamento online non è disponibile al momento.",
+  "services.payment.offline-unavailable": "Il pagamento online non è disponibile e questo workshop non può essere pagato in sede. Contattaci per completare la prenotazione.",
   "services.payment.pay-offline": "Prenota (paga in loco)",
   "services.payment.redirecting": "Reindirizzamento…",
   "services.retry": "Riprova",

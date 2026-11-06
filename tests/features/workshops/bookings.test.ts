@@ -25,9 +25,9 @@ vi.mock('@wix/essentials', () => ({
 }));
 
 describe('createWorkshopBooking payment', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    (auth.elevate as any) = (fn: any) => fn;
+  const mockServicePayment = (
+    options: { online: boolean; inPerson: boolean } | undefined,
+  ): void => {
     (services.queryServices as any).mockReturnValue({
       limit: () => ({
         find: () => Promise.resolve({
@@ -38,11 +38,21 @@ describe('createWorkshopBooking payment', () => {
             mainSlug: { name: 'care-101' },
             name: 'Care 101',
             schedule: { availabilityConstraints: { sessionDurations: [60] } },
-            payment: { rateType: 'FIXED', fixed: { price: { value: '35.00', currency: 'EUR' } } },
+            payment: {
+              rateType: 'FIXED',
+              fixed: { price: { value: '35.00', currency: 'EUR' } },
+              ...(options ? { options } : {}),
+            },
           }],
         }),
       }),
     });
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    (auth.elevate as any) = (fn: any) => fn;
+    mockServicePayment({ online: true, inPerson: true });
     (availabilityTimeSlots.listAvailabilityTimeSlots as any).mockResolvedValue({
       timeSlots: [{
         bookable: true,
@@ -89,6 +99,56 @@ describe('createWorkshopBooking payment', () => {
       values: { first_name: 'Ana', last_name: 'Lo', email: 'ana@example.com' },
     });
     expect(receipt.slug).toBe('care-101');
+  });
+
+  it('rejects OFFLINE when the service does not accept in-person payment', async () => {
+    mockServicePayment({ online: true, inPerson: false });
+    await expect(createWorkshopBooking({
+      serviceId: 'svc-1',
+      localStartDate: '2026-10-25T10:00:00',
+      values: { first_name: 'Ana', last_name: 'Lo', email: 'ana@example.com' },
+      paymentOption: 'OFFLINE',
+    })).rejects.toMatchObject({
+      name: 'WorkshopBookingError',
+      code: 'PAYMENT_REQUIRED',
+    });
+    expect(bookings.createBooking).not.toHaveBeenCalled();
+  });
+
+  it('fails safe on OFFLINE when the service payment options are missing', async () => {
+    mockServicePayment(undefined);
+    await expect(createWorkshopBooking({
+      serviceId: 'svc-1',
+      localStartDate: '2026-10-25T10:00:00',
+      values: { first_name: 'Ana', last_name: 'Lo', email: 'ana@example.com' },
+    })).rejects.toMatchObject({ code: 'PAYMENT_REQUIRED' });
+    expect(bookings.createBooking).not.toHaveBeenCalled();
+  });
+
+  it('allows OFFLINE when the service accepts in-person payment', async () => {
+    await createWorkshopBooking({
+      serviceId: 'svc-1',
+      localStartDate: '2026-10-25T10:00:00',
+      values: { first_name: 'Ana', last_name: 'Lo', email: 'ana@example.com' },
+      paymentOption: 'OFFLINE',
+    });
+    expect(bookings.createBooking).toHaveBeenCalledTimes(1);
+    const arg = (bookings.createBooking as any).mock.calls[0][0];
+    expect(arg.selectedPaymentOption).toBe('OFFLINE');
+    expect(arg.status).toBe('CONFIRMED');
+  });
+
+  it('allows ONLINE regardless of in-person payment', async () => {
+    mockServicePayment({ online: true, inPerson: false });
+    await createWorkshopBooking({
+      serviceId: 'svc-1',
+      localStartDate: '2026-10-25T10:00:00',
+      values: { first_name: 'Ana', last_name: 'Lo', email: 'ana@example.com' },
+      paymentOption: 'ONLINE',
+    });
+    expect(bookings.createBooking).toHaveBeenCalledTimes(1);
+    const arg = (bookings.createBooking as any).mock.calls[0][0];
+    expect(arg.selectedPaymentOption).toBe('ONLINE');
   });
 });
 

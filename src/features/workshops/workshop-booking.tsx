@@ -25,6 +25,7 @@ export interface WorkshopBookingLabels {
   invalid: string;
   timezoneNote: string;
   checkoutUnavailable?: string;
+  offlineUnavailable?: string;
   payOffline?: string;
   cancelledBanner?: string;
   retryBooking?: string;
@@ -41,6 +42,7 @@ interface WorkshopBookingProps {
   fields: BookingField[];
   labels?: Partial<WorkshopBookingLabels>;
   allowOnlinePayment?: boolean;
+  allowOfflinePayment?: boolean;
 }
 
 interface SlotDto {
@@ -90,6 +92,8 @@ const DEFAULT_LABELS: WorkshopBookingLabels = {
   invalid: "Invalid value",
   timezoneNote: "Times are shown in the greenhouse’s local time.",
   checkoutUnavailable: "Online checkout isn’t available right now.",
+  offlineUnavailable:
+    "Online checkout isn’t available and this workshop can’t be paid on site. Please contact us to book.",
   payOffline: "Reserve (pay on site)",
   cancelledBanner: "Your spot isn't reserved yet",
   retryBooking: "Try booking again",
@@ -165,10 +169,12 @@ export function WorkshopBooking({
   fields,
   labels: labelOverrides,
   allowOnlinePayment = false,
+  allowOfflinePayment = false,
 }: WorkshopBookingProps) {
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const [paymentMode, setPaymentMode] = useState<'online' | 'offline'>(allowOnlinePayment ? 'online' : 'offline');
   const [checkoutUnavailable, setCheckoutUnavailable] = useState(false);
+  const [offlineUnavailable, setOfflineUnavailable] = useState(false);
   const today = useMemo(() => siteToday(timeZone), [timeZone]);
   const [view, setView] = useState(() => nextDates(timeZone));
   const grid = useMemo(() => monthGrid(view.year, view.month), [view]);
@@ -264,11 +270,21 @@ export function WorkshopBooking({
         return;
       }
       if (data.error === "CHECKOUT_UNAVAILABLE") {
-        // Fall back to the offline flow so the form stays consistent; the
-        // visitor pays on site instead of hitting a broken hosted checkout.
-        setPaymentMode("offline");
-        setCheckoutUnavailable(true);
-        setSubmitState("idle");
+        if (allowOfflinePayment) {
+          // Fall back to the offline flow so the form stays consistent; the
+          // visitor pays on site instead of hitting a broken hosted checkout.
+          setPaymentMode("offline");
+          setCheckoutUnavailable(true);
+          setSubmitState("idle");
+        } else {
+          setOfflineUnavailable(true);
+          setSubmitState("error");
+        }
+        return;
+      }
+      if (data.error === "PAYMENT_REQUIRED") {
+        setOfflineUnavailable(true);
+        setSubmitState("error");
         return;
       }
       if (!response.ok || !data.booking) throw new Error(data.error ?? "REQUEST");
@@ -547,7 +563,9 @@ export function WorkshopBooking({
 
             {submitState === "error" && (
               <p role="alert" className="text-sm text-error">
-                {labels.formError}
+                {offlineUnavailable
+                  ? labels.offlineUnavailable ?? DEFAULT_LABELS.offlineUnavailable
+                  : labels.formError}
               </p>
             )}
             </form>
