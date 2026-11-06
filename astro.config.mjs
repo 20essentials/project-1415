@@ -50,6 +50,18 @@ export default defineConfig({
         context: 'server',
         access: 'secret',
       }),
+      RATE_LIMIT_WINDOW_MS: envField.number({
+        context: 'server',
+        access: 'public',
+        optional: true,
+        default: 60_000,
+      }),
+      RATE_LIMIT_MAX: envField.number({
+        context: 'server',
+        access: 'public',
+        optional: true,
+        default: 10,
+      }),
     },
   },
 });
