@@ -5,6 +5,30 @@
 
 <script is:inline>
   (function () {
+    if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+      var isFrog = function (value) {
+        return typeof value === 'string' && value.indexOf('frog.wix.com') !== -1;
+      };
+      var sendBeacon = navigator.sendBeacon && navigator.sendBeacon.bind(navigator);
+      if (sendBeacon) {
+        navigator.sendBeacon = function (url, data) {
+          return isFrog(url) ? true : sendBeacon(url, data);
+        };
+      }
+      var fetch = window.fetch && window.fetch.bind(window);
+      if (fetch) {
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string' ? input : input && input.url;
+          return isFrog(url) ? Promise.resolve(new Response(null, { status: 204 })) : fetch(input, init);
+        };
+      }
+      var open = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function (method, url) {
+        var target = isFrog(url) ? 'about:blank' : url;
+        return open.apply(this, [method, target].concat(Array.prototype.slice.call(arguments, 2)));
+      };
+    }
+
     var KEY = 'pp_consent_v1';
     var state = null;
     try {
@@ -27,12 +51,27 @@
       return false;
     }
 
+    if (!window.consentPolicyManager) {
+      var current = policy;
+      window.consentPolicyManager = {
+        getCurrentConsentPolicy: function () {
+          return { defaultPolicy: false, policy: current, createdDate: new Date().toISOString() };
+        },
+        setConsentPolicy: function (next) {
+          current = Object.assign({}, current, next, { essential: true });
+        },
+        resetConsentPolicy: function () {
+          current = policy;
+        },
+        onConsentPolicyChanged: function () {},
+        _getConsentPolicyHeader: function () {
+          return { 'consent-policy': '' };
+        },
+      };
+    }
+
     if (!apply()) {
-      var attempts = 0;
-      var timer = window.setInterval(function () {
-        attempts += 1;
-        if (apply() || attempts >= 30) window.clearInterval(timer);
-      }, 100);
+      window.addEventListener('consentPolicyManagerReady', apply, { once: true });
     }
   })();
 </script>
