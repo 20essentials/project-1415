@@ -149,6 +149,7 @@ const accountLabel = t(loggedIn ? 'header.account' : 'header.login');
                     hreflang={locale}
                     lang={locale}
                     aria-current={locale === currentLocale ? 'true' : undefined}
+                    data-astro-prefetch="false"
                     class="flex h-8 items-center rounded-full px-3 font-mono text-xs text-mute transition-colors duration-500 ease-fluid hover:text-ink aria-[current=true]:bg-ink/10 aria-[current=true]:text-ink"
                   >
                     {localeCodes[locale]}
