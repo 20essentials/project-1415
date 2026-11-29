@@ -14,8 +14,8 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npx astro dev --port 4321',
-    url: baseURL,
+    command: 'npm run dev',
+    url: `${baseURL}/favicon.svg`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
