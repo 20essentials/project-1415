@@ -18,7 +18,7 @@ export default defineConfig({
     },
   },
   integrations: [
-    wix({ essentials: true, translations: true }),
+    wix({ essentials: true, translations: false }),
     wixPages(),
     react()
   ],

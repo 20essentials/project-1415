@@ -1,21 +1,13 @@
 import { i18n } from '@wix/essentials';
-import { getRelativeLocaleUrl } from 'wix:astro:i18n';
 import type { TFunction } from 'i18next';
+import { createSiteCopyTranslator } from '@/shared/site-copy';
 
 export const LOCALES = ['en', 'es', 'it'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const PRIMARY_LOCALE: Locale = 'en';
 
 export function useTranslation(): { t: TFunction } {
-  const base = i18n.getTranslationFunction();
-  // In the browser, persisted islands (transition:persist) outlive client-side
-  // locale switches, and the host language they hydrated with does not update.
-  // Re-anchor the live translation to the wixLanguage cookie on every call;
-  // i18next resolves that language from the resources bundled for the page.
-  if (typeof document === 'undefined') return { t: base };
-  const language = readSiteLanguage();
-  const t = ((key: string, options?: Record<string, unknown>) =>
-    base(key, { ...options, lng: language })) as unknown as TFunction;
+  const t = createSiteCopyTranslator(currentLanguage()) as unknown as TFunction;
   return { t };
 }
 
@@ -25,7 +17,7 @@ export function currentLanguage(): string {
 }
 
 export function localize(path: string): string {
-  return getRelativeLocaleUrl(path);
+  return localeUrl(path, currentLanguage());
 }
 
 export function stripLocalePrefix(pathname: string): string {
@@ -41,11 +33,11 @@ export function localeUrl(pathname: string, locale: string): string {
   return clean === '/' ? `/${locale}` : `/${locale}${clean}`;
 }
 
-// Wix sets the `wixLanguage` cookie for the visitor's current locale (see the
-// Astro localization middleware); guests routed to Wix-hosted pages must render
-// in the same language.
+// The URL prefix is authoritative for secondary locales; the cookie covers the primary-locale path.
 export function readSiteLanguage(): string {
   if (typeof document === 'undefined') return PRIMARY_LOCALE;
-  const match = /(?:^|;\s*)wixLanguage=([a-z]{2,3})/i.exec(document.cookie);
-  return match?.[1] ?? PRIMARY_LOCALE;
+  const pathMatch = /^\/(en|es|it)(?:\/|$)/.exec(window.location.pathname);
+  if (pathMatch) return pathMatch[1];
+  const cookieMatch = /(?:^|;\s*)wixLanguage=([a-z]{2,3})/i.exec(document.cookie);
+  return cookieMatch?.[1] ?? PRIMARY_LOCALE;
 }

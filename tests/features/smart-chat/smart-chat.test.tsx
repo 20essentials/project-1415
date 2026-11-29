@@ -39,6 +39,29 @@ vi.mock('vlist/react', () => ({
   useVListEvent: () => undefined,
 }));
 
+vi.mock('@/features/smart-chat/stream-smoother', () => ({
+  SMOOTHER_TICK_MS: 0,
+  SMOOTHER_DRAIN_TICKS: 1,
+  StreamSmoother: class {
+    fullText = '';
+    constructor(private readonly render: (text: string) => void) {}
+    append(chunk: string) {
+      this.fullText += chunk;
+      this.render(this.fullText);
+    }
+    reset() {
+      this.fullText = '';
+      this.render('');
+    }
+    drain(): Promise<string> {
+      return Promise.resolve(this.fullText);
+    }
+    dispose() {
+      this.reset();
+    }
+  },
+}));
+
 import { SmartChat } from '@/features/smart-chat/smart-chat';
 import { SmartChatClientError } from '@/features/smart-chat/chat-client';
 import type { PublicSmartChatConfig } from '@/features/smart-chat/chat';

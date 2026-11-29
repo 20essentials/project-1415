@@ -1,0 +1,173 @@
+CMS_MIGRATION.txt
+=================
+
+Objetivo: migrar todo el copy, las imágenes y los labels de forms de garden-store
+a single-item collections de Wix CMS, como en stefanolunardi-photographer.
+Este archivo es el estado simple para poder continuar en otra sesión diciendo
+"continuar". No usar step files para este trabajo.
+
+Site Wix: c6608ff9-497b-4734-8fe9-74132892d04c (Petals & Predators)
+Referencia (solo lectura): C:\Users\amoil\Desktop\stefanolunardi-photographer
+
+HECHO
+-----
+- [x] Leer patrón de referencia: README.md, AGENTS.md, DOCUMENTATION/client-can-do/en.md,
+      seed/single-item-pages-plan.json.
+- [x] Leer runtime de referencia: src/wix/cms/items.ts, items-core.ts, types.ts,
+      features/site-content/*, features/site-chrome/*, features/i18n/*.
+- [x] Confirmar siteId, idioma principal en y apps instaladas (Multilingual, Forms, CMS).
+- [x] Medir inventario inicial: 184 archivos en src, 78 en tests, 702 keys en translations.json.
+- [x] Elegir alcance con el usuario: copy + imágenes + labels de forms en CMS.
+- [x] Elegir traducciones con el usuario: CMS 100%, borrar translations.json (sin fallback).
+- [x] Elegir organización con el usuario: este txt simple, sin step files.
+- [x] Verificar endpoints de Collection, Translation Schema, Translation Content y Published Content.
+- [x] Inventariar keys: 35 namespaces, 702 campos, 0 colisiones, 0 valores con HTML.
+- [x] Inventariar uso: 48 archivos con t('...'), 684 ocurrencias; 49 matches de useTranslation(
+      en src (incluye la definición).
+- [x] Detectada key dinámica t(field.labelKey) en src/pages/services/[slug].astro:54.
+- [x] Piloto site-copy-nav creado con 19 campos TEXT y plugins SINGLE_ITEM + MULTILINGUAL
+      (+ EDITABLE_PAGE_LINK agregado por Wix).
+- [x] Ítem piloto insertado con id literal SINGLE_ITEM_ID y copy en inglés.
+- [x] Translation schema del piloto creado manualmente: id 26bbce07-1a58-40eb-b5b8-ed9ba9ca2f58,
+      key appId 97fb6d92-71e8-4b5d-8e48-98e2af7ba141, entityType site-copy-nav, scope SITE,
+      19 campos SHORT_TEXT con displayName = key original (nav.about, etc.).
+- [x] Contenido traducido es (id 8905419a-55f6-4fa7-b2d4-83f8c1935f02) e it
+      (id b9640388-cfee-4270-b14a-aa20dcdc5905) creado y publicado.
+- [x] Verificado Published Content: 2 items (es, it) con filtro base y 1 con $and.
+- [x] Creado script versionable scripts/seed-site-copy.mjs y script npm seed:cms.
+- [x] Creados los 34 schemas restantes vía MCP (nav ya existía) con appId
+      97fb6d92-71e8-4b5d-8e48-98e2af7ba141 y scope SITE.
+- [x] Creado scripts/site-copy-schema-ids.json con los 35 ids de schemas para no
+      depender de Translation Schema API desde el token CLI.
+- [x] Seed completo: 35 colecciones, 702 campos, 70 contenidos (en/es/it) y
+      70 publicaciones verificadas. Reporte en .tmp/cms-seed-result.json.
+- [x] Verificado runtime de Published Content: es e it devuelven 1 item cada uno;
+      en devuelve 0. Filtro plano con $in sobre schemaKey.entityType funciona.
+- [x] Creado src/shared/site-copy.ts: fetch primary (35 items), fetch es/it
+      (1 query por locale), cache 60s, resolver de keys, nested JSON y snapshot
+      serializable para islas React.
+- [x] Refactorizado src/shared/i18n.ts: useTranslation() usa el snapshot CMS;
+      localize() dejó de depender de wix:astro:i18n.
+- [x] src/middleware.ts llama a primeSiteCopy() en GET.
+- [x] src/app layout inyecta #site-copy-data para hidratar islas React.
+- [x] astro.config.mjs usa translations:false.
+- [x] src/translations.json movido a scripts/site-copy-primary.json (solo semilla).
+- [x] Corregido dining.astro para usar dining.detail.duration (la key dining.duration
+      no existía en el inventario).
+- [x] Verificación: 545 keys únicas resuelven, 0 missing; npm run check 0 errores;
+      npm test 59 archivos / 410 tests; npm run build OK.
+- [x] Smoke test dev: / (en), /es y /it devuelven 200, html[lang] correcto,
+      #site-copy-data con nav.home y copia renderizada desde el CMS. Puerto cerrado.
+- [x] readSiteLanguage() prioriza el prefijo de URL (/es, /it) sobre la cookie
+      wixLanguage; con solo cookie la isla hidrataba en inglés en /es.
+- [x] Verificadas islas React en browser: aria-label del launcher de smart-chat
+      es "Chat with us" en /, "Chatea con nosotros" en /es y "Chatta con noi" en /it.
+      Puerto cerrado (port_after=000).
+- [x] Test de smart-chat estabilizado con mock sincrónico de StreamSmoother (el
+      mock de vlist no renderiza mensajes y el smoother real es timing-flaky).
+- [x] Verificación final: npm run check 0 errores, npm test 59/59 y 410/410,
+      npm run build OK. Solo warnings pre-existentes.
+- [x] Creada colección site-media con 19 campos (posters + conectores desktop/mobile
+      + ogImage/ogImageAlt), SINGLE_ITEM_ID, read ANYONE y admin el resto.
+      Seed en scripts/seed-site-media.mjs / npm run seed:media; reporte en
+      .tmp/cms-media-seed-result.json.
+- [x] Runtime de media: src/shared/site-media.ts con primeSiteMedia()/getSiteMedia()
+      (cache 60s, sin fallback local). middleware precarga copy + media con
+      Promise.allSettled. Browser recibe las URLs serializadas en la config Astro.
+- [x] Home/scroll-world usa posters y conectores desde CMS; index.astro usa el
+      poster del CMS para el preload; OG usa getOgImage() desde CMS en blog/journal.
+- [x] Labels/placeholders de forms migrados a t(): contacto, newsletter, gift card,
+      donaciones, reservas, workshops, club, eventos, compra de producto, cart y
+      cart-badge. Eliminados DEFAULT_LABELS y los strings hardcoded de cart/workshops.
+      Los campos nativos de Wix Forms siguen nativos.
+- [x] Tests actualizados para labels explícitos en newsletter, donaciones, cart-badge,
+      cart-view, reservation-form y event-registration.
+- [x] Corregido services/[slug].astro: el objeto base de bookingLabels usa Omit de
+      las 7 keys que se completan en el JSX (pago, banner cancelled y retry).
+- [x] Mejorado scripts/seed-site-copy.mjs: si una colección existente no tiene una
+      key, la agrega con create-field y actualiza el ítem con PATCH fieldModifications.
+      Antes fallaba con "site-copy-dining missing fields: formLoading, formRetry".
+- [x] Re-seed final: 35 colecciones reutilizadas, 704 campos, 2 campos agregados en
+      site-copy-dining (formLoading, formRetry), 2 ítems patchados, 70 publicaciones
+      verificadas. Reporte en .tmp/cms-seed-result.json.
+- [x] Verificación final tras labels/media: npm run check 0 errores (14 hints y
+      warnings deprecation pre-existentes), npm test 59/59 y 410/410, npm run build OK.
+- [x] Smoke final: /, /es y /it → 200 con html[lang] correcto y nav.home desde CMS;
+      islas smart-chat con aria-label correcto por idioma; port_after=000.
+- [x] Títulos limpios en CMS: 35 colecciones `site-copy-*` y `site-media` renombradas
+      a `About`, `Home`, `Navigation`, `Media`, etc.; IDs y entityTypes intactos.
+
+GOTCHAS CONFIRMADOS
+-------------------
+- Colección SINGLE_ITEM: el item SIEMPRE se llama SINGLE_ITEM_ID, no site-copy-nav.
+  Error: WDE0079: [site-copy-nav] is a single item collection and item must have
+  id [SINGLE_ITEM_ID], but got [site-copy-nav] instead.
+- permissions de Create Collection son STRINGS enum, no booleanos:
+  insert/update/remove = ADMIN, read = ANYONE. Con booleanos Wix responde
+  400 "Could not parse JSON".
+- El plugin MULTILINGUAL NO creó el schema automáticamente. Hay que crear schema
+  manualmente con Create Schema y usar el appId que devuelve Wix (NOTA: el appId
+  final fue 97fb..., no el appDefId e593... de CMS).
+- ContentField: textValue va DIRECTO en el field, no dentro de value:
+  { "about": { "textValue": "...", "published": true, "updatedBy": "EXTERNAL_APP" } }
+  Si se anida value, falla: Actual field type is not `SHORT_TEXT` as expected.
+- Query Published Content: filtros planos con varias keys SÍ funcionan para es/it.
+  El 0 anterior era porque se consultaba el locale en (no hay contenido publicado en
+  en: el primary vive en los items CMS). $and también funciona, pero no es obligatorio.
+- El token CLI NO puede leer/crear schemas: Translation Schema API devuelve 403.
+  Los schemas se crean con MCP y sus ids se guardan en scripts/site-copy-schema-ids.json.
+- GET /translation-schema/v1/schemas/site devuelve 96 schemas y no lista los
+  site-copy-* creados vía MCP; sí son legibles por GET by key con la ruta
+  /schemas/app-id/{appId}/entity-type/{entityType}/scope/{scope}.
+- Create Content devuelve 400 "Unexpected value for field text_value" de forma
+  intermitente, a veces persistiendo el contenido igual. El seed reintenta,
+  consulta existencia antes de crear y repara campos faltantes con PATCH.
+- cart.coupon es un objeto anidado (12 claves), no un string. Se serializa a JSON
+  en el field SHORT_TEXT coupon; el runtime debe hacer JSON.parse para usarlo.
+- Con translations:false no existe wix:astro:i18n; localize() usa localeUrl() propio.
+- En el browser, el prefijo de idioma de la URL manda; la cookie wixLanguage solo
+  aplica al path sin prefijo (primary).
+- En tests de smart-chat, vlist está mockeado y no renderiza items: el texto del
+  stream solo se ve en el live bubble. Hay que mockear StreamSmoother para que
+  onChunk pinte sin esperar ticks.
+- Endpoints reales usados:
+  POST https://www.wixapis.com/data/v2/collections
+  GET  https://www.wixapis.com/data/v2/collections/{id}
+  POST https://www.wixapis.com/wix-data/v2/items
+  GET  https://www.wixapis.com/wix-data/v2/items/{id}?dataCollectionId={id}&consistentRead=true
+  POST https://www.wixapis.com/translation-schema/v1/schemas
+  GET  https://www.wixapis.com/translation-schema/v1/schemas/{id}
+  GET  https://www.wixapis.com/translation-schema/v1/schemas/app-id/{appId}/entity-type/{entityType}/scope/{scope}
+  POST https://www.wixapis.com/translation-content/v1/contents
+  GET  https://www.wixapis.com/translation-content/v1/contents/{id}
+  PATCH https://www.wixapis.com/translation-content/v1/contents/{id}
+  POST https://www.wixapis.com/translation-content/v1/contents/query
+  DELETE https://www.wixapis.com/translation-content/v1/contents/{id}
+  POST https://www.wixapis.com/translation-published-content/v3/published-contents/query
+  POST https://www.wixapis.com/data/v2/collections/create-field
+  PATCH https://www.wixapis.com/wix-data/v2/items/{id}
+- Para agregar una key a una colección ya creada, create-field necesita
+  dataCollectionId + field { key, type: TEXT, displayName }. Patch-field solo
+  edita un field existente; no sirve para crear uno nuevo.
+- Después de create-field hay que patchar el SINGLE_ITEM con fieldModifications
+  (action SET_FIELD) para que el valor nuevo quede en el item CMS.
+- Hacer labels obligatorios en TS destapa callers que armaban el objeto antes del
+  spread final; por eso services/[slug].astro necesita Omit para las keys que se
+  agregan después en el JSX.
+- Los fallbacks de labels en componentes dificultan el CMS 100%; se eliminaron y
+  ahora cada caller pasa todas las keys desde t().
+
+PENDIENTE
+---------
+- [x] Verificar islas React (smart-chat) con la snapshot inyectada en #site-copy-data.
+- [x] Inventariar imágenes embebidas y labels de forms y migrarlos al mismo patrón.
+- [x] Actualizar este archivo con cada archivo terminado.
+- [ ] Nada pendiente para esta fase; siguiente trabajo requiere decisión nueva.
+
+NO HACER
+--------
+- No modificar C:\Users\amoil\Desktop\stefanolunardi-photographer.
+- No crear archivos en src/components, src/utils ni src/data.
+- No crear archivos "nul".
+- No dejar el servidor de :4321 corriendo al terminar.
+- No escribir step files para este trabajo.

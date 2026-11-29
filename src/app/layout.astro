@@ -7,6 +7,7 @@ import ConsentBootstrap from '@/features/consent/consent-bootstrap.astro';
 import { SmartChat } from '@/features/smart-chat/smart-chat';
 import { members } from '@wix/members';
 import { currentLanguage } from '@/shared/i18n';
+import { serializeSiteCopyForClient } from '@/shared/site-copy';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -25,6 +26,7 @@ try {
 }
 
 const lang = currentLanguage();
+const siteCopyData = serializeSiteCopyForClient();
 ---
 
 <!doctype html>
@@ -49,6 +51,8 @@ const lang = currentLanguage();
 
     <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/json" id="site-copy-data" is:inline set:html={siteCopyData} />
 
     <slot name="head" />
   </head>

@@ -1,5 +1,7 @@
 import type { APIContext, MiddlewareHandler } from 'astro';
 import { createRateLimiter } from '@/shared/rate-limit';
+import { primeSiteCopy } from '@/shared/site-copy';
+import { primeSiteMedia } from '@/shared/site-media';
 import { RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS } from 'astro:env/server';
 
 const THROTTLED_PATHS = new Set([
@@ -22,6 +24,15 @@ function clientIp(context: APIContext): string {
 }
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
+  if (context.request.method === 'GET') {
+    try {
+      await Promise.allSettled([primeSiteCopy(), primeSiteMedia()]).then((results) => {
+        const failed = results.find((result) => result.status === 'rejected');
+        if (failed && failed.status === 'rejected') throw failed.reason;
+      });
+    } catch {}
+  }
+
   const path = context.url.pathname.replace(/\/+$/, '');
   if (context.request.method !== 'POST' || !THROTTLED_PATHS.has(path)) {
     return next();

@@ -13,7 +13,7 @@ import { members } from '@wix/members';
 import { SEO } from '@wix/seo/components';
 import { loadSEOTagsServiceConfig } from '@wix/seo/services';
 import { seoTags } from '@wix/seo';
-import { ogImage } from '@/shared/og-image';
+import { getOgImage } from '@/shared/og-image';
 
 export const wixMetadata = {
   appDefId: WIX_APPS.blogs.id,
@@ -22,6 +22,7 @@ export const wixMetadata = {
 };
 
 const { t } = useTranslation();
+const ogImage = getOgImage();
 
 const slug = Astro.params.slug ?? '';
 const forwardedUrl = Astro.request.headers.get('x-wix-forwarded-url');

@@ -1,0 +1,92 @@
+{
+  "collectionId": "site-copy-home",
+  "displayName": "Home",
+  "itemId": "SINGLE_ITEM_ID",
+  "fields": [
+    {
+      "key": "paseoInicioPoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_aa241df9d1774532be5ac99b44b01cc1~mv2.webp"
+    },
+    {
+      "key": "paseoInstinctPoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_7db6c87f6d484f7dba93803ac31ea020~mv2.webp"
+    },
+    {
+      "key": "paseoCollectionPoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_a1ec374af0a643e7882cdc9f9b03fd50~mv2.webp"
+    },
+    {
+      "key": "paseoProofPoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_9f1d94439be94af5bee5d7320de5993b~mv2.webp"
+    },
+    {
+      "key": "paseoCarePoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_3c88883542c646d0b2d2d93dabcde2d3~mv2.webp"
+    },
+    {
+      "key": "paseoHowItWorksPoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_b389e69499c840c585ad3dab258aa47a~mv2.webp"
+    },
+    {
+      "key": "paseoYourSpacePoster",
+      "type": "IMAGE",
+      "value": "https://static.wixstatic.com/media/600582_a8f17fc0b8c64d2389cf48f2aa86b142~mv2.webp"
+    },
+    {
+      "key": "connectorV1",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_1358cac24da447bbbeeea579539ea4db/file"
+    },
+    {
+      "key": "connectorV2",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_438d4710d44849189892e39c9cb65e5d/file"
+    },
+    {
+      "key": "connectorV3",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_b8de1b3257844e71b53f7aec04e66927/file"
+    },
+    {
+      "key": "connectorV4",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_43a8f2588e4749ee8ba7e35e4cf0795d/file"
+    },
+    {
+      "key": "connectorV5",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_c14e55118c164e6ba4f5f2fc5d9b256a/file"
+    },
+    {
+      "key": "connectorMobileV1",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_d49e996381de4fe6b0b9cfb9135eda4e/file"
+    },
+    {
+      "key": "connectorMobileV2",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_baaf40b29d184173a6113d54077d4d08/file"
+    },
+    {
+      "key": "connectorMobileV3",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_213924d8087b4b79bf3eaca79d329b4b/file"
+    },
+    {
+      "key": "connectorMobileV4",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_96cb49e641ea4f84abdd9e323e994583/file"
+    },
+    {
+      "key": "connectorMobileV5",
+      "type": "VIDEO",
+      "value": "https://video.wixstatic.com/video/600582_689340db75c848beba51896e34553d97/file"
+    }
+  ]
+}

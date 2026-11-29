@@ -5,10 +5,11 @@ import { isClubMember, guideAccessState } from '@/features/club/membership';
 import { renderRicos } from '@/shared/ricos';
 import '@/shared/ricos.css';
 import { useTranslation, localize, currentLanguage } from '@/shared/i18n';
-import { ogImage } from '@/shared/og-image';
+import { getOgImage } from '@/shared/og-image';
 import { members } from '@wix/members';
 
 const { t } = useTranslation();
+const ogImage = getOgImage();
 
 const slug = Astro.params.slug ?? '';
 const guide = slug ? await getGuideBySlug(slug) : null;
