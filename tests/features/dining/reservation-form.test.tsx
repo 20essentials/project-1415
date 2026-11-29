@@ -1,15 +1,16 @@
 // @vitest-environment jsdom
 import { describe, afterEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ReservationForm } from '@/features/dining/reservation-form';
+import { ReservationForm, type ReservationLabels } from '@/features/dining/reservation-form';
 
 vi.mock('@/shared/analytics', () => ({
   trackEvent: vi.fn(),
 }));
 
-const labels = {
+const labels: ReservationLabels = {
   pickDate: 'Pick a seating',
   pickParty: 'Party size',
+  loading: 'Reading the calendar…',
   noOccurrences: 'No seatings are open right now — the next date is TBA.',
   detailsTitle: 'Your details',
   firstName: 'First name',
@@ -22,6 +23,8 @@ const labels = {
   formError: 'Something went wrong. Please try again.',
   success: "You're booked.",
   requested: 'We received your reservation — the greenhouse will confirm shortly.',
+  retry: 'Try again',
+  timezoneNote: "Times are shown in the greenhouse's local time.",
 };
 
 const baseProps = {

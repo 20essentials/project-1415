@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { EventRegistration } from '@/features/events/event-registration';
+import { EventRegistration, type EventRegistrationLabels } from '@/features/events/event-registration';
 
 const { tiersFetch, createRsvp, reserveTickets, redirectsCreate } = vi.hoisted(() => ({
   tiersFetch: vi.fn(),
@@ -23,18 +23,31 @@ vi.mock('@/shared/analytics', () => ({
   trackEvent: vi.fn(),
 }));
 
-const enLabels = {
+const enLabels: EventRegistrationLabels = {
   detailsTitle: 'Your details',
   firstName: 'First name',
   lastName: 'Last name',
   email: 'Email',
   invalid: 'Invalid value',
   submit: "I'm coming",
+  submitTickets: 'Reserve & pay',
   submitting: 'Registering…',
   successTitle: 'See you at the greenhouse!',
   successBody: "We've sent a confirmation to your email.",
   error: "We couldn't register you right now. Please try again.",
+  postFlowError: "We couldn't open checkout right now.",
+  paymentGate: "Ticket sales aren't switched on yet — the organizer needs to connect a payment method.",
   retry: 'Try again',
+  pickTier: 'Choose your tickets',
+  quantity: 'Quantity',
+  decreaseQuantity: 'Decrease quantity',
+  increaseQuantity: 'Increase quantity',
+  freeBadge: 'Free',
+  soldOut: 'Sold out',
+  saleEnded: 'Sales have ended',
+  saleScheduled: 'Sales start soon',
+  ticketsError: "We couldn't load the tickets. Please try again.",
+  loadingTiers: 'Loading tickets…',
 };
 
 function tiersPayload(payload: unknown) {
@@ -155,7 +168,7 @@ describe('EventRegistration — ticketed mode', () => {
       }),
     );
     render(
-      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" />,
+      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" labels={enLabels} />,
     );
 
     await waitFor(() => expect(screen.getByText('Choose your tickets')).toBeInTheDocument());
@@ -168,7 +181,7 @@ describe('EventRegistration — ticketed mode', () => {
   it('shows an accessible tiers error and allows a retry', async () => {
     tiersFetch.mockResolvedValue(tiersPayload({ tiers: [], error: 'FAILED' }));
     render(
-      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" />,
+      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" labels={enLabels} />,
     );
 
     const alert = await waitFor(() => screen.getByRole('alert'));
@@ -182,7 +195,7 @@ describe('EventRegistration — ticketed mode', () => {
   it('shows the tiers error when the API call itself fails', async () => {
     tiersFetch.mockResolvedValue({ ok: false, json: () => Promise.resolve({}) });
     render(
-      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" />,
+      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" labels={enLabels} />,
     );
 
     await waitFor(() =>
@@ -199,7 +212,7 @@ describe('EventRegistration — ticketed mode', () => {
     redirectsCreate.mockResolvedValue({ redirectSession: { fullUrl: 'https://checkout.example.com/tickets' } });
 
     render(
-      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" />,
+      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" labels={enLabels} />,
     );
     await waitFor(() => expect(screen.getByText('Choose your tickets')).toBeInTheDocument());
 
@@ -224,7 +237,7 @@ describe('EventRegistration — ticketed mode', () => {
     reserveTickets.mockRejectedValue(new Error('403: No payment method configured'));
 
     render(
-      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" />,
+      <EventRegistration mode="tickets" eventId="evt-2" slug="guided-tour-of-the-greenhouse-1" locale="en" labels={enLabels} />,
     );
     await waitFor(() => expect(screen.getByText('Choose your tickets')).toBeInTheDocument());
 

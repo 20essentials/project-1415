@@ -22,24 +22,9 @@ export interface GiftCardLabels {
   viewCart: string;
 }
 
-const DEFAULT_LABELS: GiftCardLabels = {
-  amount: "Amount",
-  firstName: "Recipient first name",
-  lastName: "Recipient last name",
-  email: "Recipient email",
-  message: "Personal message",
-  messagePlaceholder: "A short note to the recipient…",
-  add: "Add {{amount}} gift card to cart",
-  addDefault: "Add to cart",
-  adding: "Adding…",
-  added: "Added ✓",
-  error: "Could not add the gift card to your cart. Please try again.",
-  viewCart: "Added to your cart — view cart →",
-};
-
 interface GiftCardPurchaseProps {
   product: GiftCardProduct;
-  labels?: Partial<GiftCardLabels>;
+  labels: GiftCardLabels;
   cartHref?: string;
 }
 
@@ -47,10 +32,9 @@ interface GiftCardPurchaseProps {
 // ORDER_PAID the gift-card backend issues the card and emails the recipient.
 export function GiftCardPurchase({
   product,
-  labels: labelOverrides,
+  labels,
   cartHref = "/cart",
 }: GiftCardPurchaseProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
 
   const [variantId, setVariantId] = useState<string>(product.presetVariants[0]?.id ?? "");
   const [recipientFirstName, setRecipientFirstName] = useState("");

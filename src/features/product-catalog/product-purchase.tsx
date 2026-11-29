@@ -53,34 +53,19 @@ export interface PurchaseLabels {
   selectOptions: string;
 }
 
-const DEFAULT_LABELS: PurchaseLabels = {
-  stockLeft: "{{count}} left in stock",
-  inStock: "In stock",
-  decreaseQty: "Decrease quantity",
-  increaseQty: "Increase quantity",
-  added: "Added ✓",
-  adding: "Adding…",
-  tryAgain: "Try again",
-  addToCart: "Add to cart",
-  viewCart: "Added to your cart — view cart →",
-  outOfStock: "Out of stock",
-  selectOptions: "Select options",
-};
-
 interface ProductPurchaseProps {
   product: PurchaseProduct;
   inventoryByVariant?: Record<string, VariantStock>;
-  labels?: Partial<PurchaseLabels>;
+  labels: PurchaseLabels;
   cartHref?: string;
 }
 
 export function ProductPurchase({
   product,
   inventoryByVariant = {},
-  labels: labelOverrides,
+  labels,
   cartHref = "/cart",
 }: ProductPurchaseProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const meaningfulOptions = product.options.filter((option) => option.choices.length > 1);
   const hasOptions = meaningfulOptions.length > 0;
 

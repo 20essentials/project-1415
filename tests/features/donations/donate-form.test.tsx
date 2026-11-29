@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { DonateForm } from '@/features/donations/donate-form';
+import { DonateForm, type DonateFormLabels } from '@/features/donations/donate-form';
 const trackEventMock = vi.fn();
 
 vi.mock('@/shared/analytics', () => ({
@@ -25,6 +25,18 @@ const presets = [
 
 const assigned = vi.fn();
 
+const labels: DonateFormLabels = {
+  amountLegend: 'Choose an amount',
+  custom: 'Choose your own',
+  customPlaceholder: '25.00',
+  minimumNote: 'Minimum {{amount}}.',
+  submit: 'Donate {{amount}}',
+  submitDefault: 'Donate',
+  submitting: 'Redirecting to secure checkout…',
+  invalid: 'Please enter a valid amount.',
+  error: 'Could not start the donation. Please try again.',
+};
+
 function renderForm(props = {}) {
   render(
     <DonateForm
@@ -33,6 +45,7 @@ function renderForm(props = {}) {
       minimumAmount="5.00"
       minimumFormattedAmount="5,00€"
       language="en"
+      labels={labels}
       {...props}
     />,
   );

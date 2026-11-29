@@ -57,36 +57,8 @@ export interface EventRegistrationProps {
   eventId: string;
   slug: string;
   locale: string;
-  labels?: Partial<EventRegistrationLabels>;
+  labels: EventRegistrationLabels;
 }
-
-const DEFAULT_LABELS: EventRegistrationLabels = {
-  detailsTitle: "Your details",
-  firstName: "First name",
-  lastName: "Last name",
-  email: "Email",
-  invalid: "Invalid value",
-  submit: "I'm coming",
-  submitTickets: "Reserve & pay",
-  submitting: "Reserving…",
-  successTitle: "See you at the greenhouse!",
-  successBody: "We've sent a confirmation to your email.",
-  error: "Something went wrong. Please try again.",
-  postFlowError: "We couldn't open checkout right now.",
-  paymentGate:
-    "Ticket sales aren't switched on yet — the organizer needs to connect a payment method.",
-  retry: "Try again",
-  pickTier: "Choose your tickets",
-  quantity: "Quantity",
-  decreaseQuantity: "Decrease quantity",
-  increaseQuantity: "Increase quantity",
-  freeBadge: "Free",
-  soldOut: "Sold out",
-  saleEnded: "Sales have ended",
-  saleScheduled: "Sales start soon",
-  ticketsError: "We couldn't load the tickets. Please try again.",
-  loadingTiers: "Loading tickets…",
-};
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -124,9 +96,8 @@ export function EventRegistration({
   eventId,
   slug,
   locale,
-  labels: labelOverrides,
+  labels,
 }: EventRegistrationProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
 
   const [values, setValues] = useState({ firstName: "", lastName: "", email: "" });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});

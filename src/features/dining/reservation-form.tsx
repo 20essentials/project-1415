@@ -39,30 +39,10 @@ interface ReservationFormProps {
   partySize: { min: number; max: number };
   locale: string;
   timeZone: string;
-  labels?: Partial<ReservationLabels>;
+  labels: ReservationLabels;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const DEFAULT_LABELS: ReservationLabels = {
-  pickDate: "Pick a seating",
-  pickParty: "Party size",
-  loading: "Reading the calendar…",
-  noOccurrences: "No seatings are open right now — the next date is TBA.",
-  detailsTitle: "Your details",
-  firstName: "First name",
-  lastName: "Last name",
-  email: "Email",
-  phone: "Phone",
-  invalid: "Invalid value",
-  submit: "Reserve my table",
-  submitting: "Reserving…",
-  formError: "Something went wrong. Please try again.",
-  success: "You're booked.",
-  requested: "We received your reservation — the greenhouse will confirm shortly.",
-  retry: "Try again",
-  timezoneNote: "Times are shown in the greenhouse's local time.",
-};
 
 const inputClass =
   "w-full rounded-sm border border-rule bg-paper-warm px-3 py-2 text-sm text-ink placeholder:text-mute transition-colors duration-500 ease-fluid focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -83,9 +63,8 @@ export function ReservationForm({
   partySize,
   locale,
   timeZone,
-  labels: labelOverrides,
+  labels,
 }: ReservationFormProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const [selected, setSelected] = useState<string | null>(null);
   const [party, setParty] = useState<number>(Math.max(partySize.min, 2));
   const [values, setValues] = useState<Record<string, string>>({});

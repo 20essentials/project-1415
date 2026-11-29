@@ -12,25 +12,14 @@ export interface NewsletterLabels {
   invalid: string;
 }
 
-const DEFAULT_LABELS: NewsletterLabels = {
-  label: "Email address",
-  placeholder: "you@example.com",
-  submit: "Subscribe",
-  sending: "Subscribing…",
-  success: "You're on the list. Welcome to the greenhouse.",
-  error: "Something went wrong. Please try again.",
-  invalid: "Enter a valid email address.",
-};
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface NewsletterFormProps {
   formId: string;
-  labels?: Partial<NewsletterLabels>;
+  labels: NewsletterLabels;
 }
 
-export function NewsletterForm({ formId, labels: labelOverrides }: NewsletterFormProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
+export function NewsletterForm({ formId, labels }: NewsletterFormProps) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -87,6 +76,7 @@ export function NewsletterForm({ formId, labels: labelOverrides }: NewsletterFor
           disabled={status === "submitting"}
           aria-invalid={invalid}
           aria-describedby="newsletter-status"
+          suppressHydrationWarning
           className={`w-full rounded-sm border bg-paper-warm px-3 py-2 text-sm text-ink placeholder:text-mute transition-colors duration-500 ease-fluid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 ${
             invalid ? "border-error" : "border-rule focus-visible:border-accent"
           }`}

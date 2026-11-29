@@ -17,30 +17,18 @@ export interface PlanCheckoutLabels {
   submitting: string;
   error: string;
   retry: string;
-  loginInvite?: string;
-  loginLink?: string;
-  billedMonthly?: string;
-  billedYearly?: string;
-  billedOnce?: string;
+  loginInvite: string;
+  loginLink: string;
+  billedMonthly: string;
+  billedYearly: string;
+  billedOnce: string;
 }
 
 interface PlanCheckoutProps {
   plans: ClubPlanCard[];
-  labels?: Partial<PlanCheckoutLabels>;
+  labels: PlanCheckoutLabels;
   loginUrl: string;
 }
-
-const DEFAULT_LABELS: PlanCheckoutLabels = {
-  submit: "Join the club",
-  submitting: "Redirecting…",
-  error: "Checkout couldn’t start. Please try again.",
-  retry: "Try again",
-  loginInvite: "Opening checkout needs your account —",
-  loginLink: "log in or create one",
-  billedMonthly: "per month",
-  billedYearly: "per year",
-  billedOnce: "one year, paid once",
-};
 
 const cardClass =
   "flex flex-col rounded-lg border border-rule bg-paper-warm/40 p-6 transition-colors duration-500 ease-fluid lg:p-8";
@@ -55,8 +43,7 @@ function cycleLabel(
   return null;
 }
 
-export function PlanCheckout({ plans, labels: labelOverrides, loginUrl }: PlanCheckoutProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
+export function PlanCheckout({ plans, labels, loginUrl }: PlanCheckoutProps) {
   const [pendingPlanId, setPendingPlanId] = useState<string | null>(null);
   const [needsLogin, setNeedsLogin] = useState(false);
   const [erroredPlanId, setErroredPlanId] = useState<string | null>(null);

@@ -77,12 +77,12 @@ export interface CartLabels {
   remove: string;
   summary: string;
   subtotal: string;
-  discount?: string;
-  total?: string;
+  discount: string;
+  total: string;
   redirecting: string;
   checkout: string;
   product: string;
-  coupon?: CouponMessages & {
+  coupon: CouponMessages & {
     label: string;
     placeholder: string;
     apply: string;
@@ -92,45 +92,8 @@ export interface CartLabels {
   };
 }
 
-const DEFAULT_LABELS: CartLabels = {
-  title: "Cart",
-  loading: "Loading your cart…",
-  empty: "Your cart is empty.",
-  continueShopping: "Continue shopping",
-  errorLoad: "Failed to load cart",
-  errorUpdate: "Failed to update cart",
-  errorRemove: "Failed to remove item",
-  errorCheckout: "Failed to start checkout",
-  retry: "Try again",
-  quantityFor: "Quantity for {{name}}",
-  decreaseQty: "Decrease quantity",
-  increaseQty: "Increase quantity",
-  remove: "Remove",
-  summary: "Order summary",
-  subtotal: "Subtotal",
-  discount: "Discount",
-  total: "Total",
-  redirecting: "Redirecting…",
-  checkout: "Check out securely",
-  product: "Product",
-  coupon: {
-    label: "Coupon code",
-    placeholder: "Enter coupon code",
-    apply: "Apply",
-    applying: "Applying…",
-    applied: "Applied coupon",
-    remove: "Remove",
-    invalid: "Invalid coupon code",
-    expired: "Coupon expired or not valid",
-    already: "Coupon already applied",
-    giftCard: "This coupon cannot be applied to gift cards",
-    network: "Network error while applying coupon",
-    unknown: "Failed to apply coupon",
-  },
-};
-
 interface CartViewProps {
-  labels?: Partial<CartLabels>;
+  labels: CartLabels;
   continueHref?: string;
   thankYouPath?: string;
 }
@@ -141,11 +104,10 @@ interface CartPayload {
 }
 
 export function CartView({
-  labels: labelOverrides,
+  labels,
   continueHref = "/products",
   thankYouPath = "/thank-you",
 }: CartViewProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const [cart, setCart] = useState<Cart | null>(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
@@ -277,7 +239,7 @@ export function CartView({
       }
     } catch (err) {
       const codeErr = couponErrorCode(err);
-      const msgs = labels.coupon ?? DEFAULT_LABELS.coupon!;
+      const msgs = labels.coupon;
       setCouponError(couponErrorMessage(codeErr, msgs));
     } finally {
       setCouponPending(false);
@@ -301,7 +263,7 @@ export function CartView({
       }
     } catch (err) {
       const codeErr = couponErrorCode(err);
-      const msgs = labels.coupon ?? DEFAULT_LABELS.coupon!;
+      const msgs = labels.coupon;
       setCouponError(couponErrorMessage(codeErr, msgs));
     } finally {
       setCouponPending(false);
@@ -467,7 +429,7 @@ export function CartView({
           </div>
           {coupons.length > 0 && coupons[0] && (
             <div className="cart-summary-row">
-              <span>{labels.discount ?? "Discount"}</span>
+              <span>{labels.discount}</span>
               <span className="cart-summary-discount">
                 −{formattedDiscount ?? formatCurrency(discount, currency)}
               </span>
@@ -477,17 +439,17 @@ export function CartView({
                   type="button"
                   className="cart-coupon-remove"
                   onClick={() => handleRemoveCoupon(coupons[0]?.id)}
-                  aria-label={`${labels.coupon?.remove ?? "Remove"} ${coupons[0]?.code ?? ""}`}
+                  aria-label={`${labels.coupon.remove} ${coupons[0]?.code ?? ""}`}
                   disabled={couponPending}
                 >
-                  {labels.coupon?.remove ?? "Remove"}
+                  {labels.coupon.remove}
                 </button>
               </span>
             </div>
           )}
           {discount > 0 && (
             <div className="cart-summary-row">
-              <span>{labels.total ?? "Total"}</span>
+              <span>{labels.total}</span>
               <span className="cart-summary-total">
                 {formattedTotal ?? formatCurrency(total, currency)}
               </span>
@@ -496,7 +458,7 @@ export function CartView({
           {coupons.length === 0 && (
             <form className="cart-coupon-form" onSubmit={handleApplyCoupon}>
               <label htmlFor="coupon-input" className="sr-only">
-                {labels.coupon?.label ?? "Coupon code"}
+                {labels.coupon.label}
               </label>
               <input
                 id="coupon-input"
@@ -504,7 +466,7 @@ export function CartView({
                 type="text"
                 autoComplete="off"
                 className="cart-coupon-input"
-                placeholder={labels.coupon?.placeholder ?? "Enter coupon code"}
+                placeholder={labels.coupon.placeholder}
                 value={couponInput}
                 onChange={(e) => {
                   setCouponInput(e.target.value);
@@ -517,7 +479,7 @@ export function CartView({
                 disabled={couponPending || couponInput.trim() === ""}
                 aria-busy={couponPending}
               >
-                {couponPending ? labels.coupon?.applying ?? "Applying…" : labels.coupon?.apply ?? "Apply"}
+                {couponPending ? labels.coupon.applying : labels.coupon.apply}
               </button>
               {couponError && (
                 <div className="cart-coupon-error" role="alert">
@@ -533,7 +495,7 @@ export function CartView({
           )}
           {coupons.length > 0 && (
             <div className="cart-coupon-applied" role="status">
-              {labels.coupon?.applied ?? "Applied coupon"}
+              {labels.coupon.applied}
             </div>
           )}
           <button

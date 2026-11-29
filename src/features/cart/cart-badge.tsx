@@ -17,20 +17,15 @@ interface CartUpdateDetail {
   delta?: number;
 }
 
-interface CartBadgeLabels {
+export interface CartBadgeLabels {
   empty: string;
   withCount: string;
 }
 
 interface CartBadgeProps {
-  labels?: CartBadgeLabels;
+  labels: CartBadgeLabels;
   href?: string;
 }
-
-const DEFAULT_LABELS: CartBadgeLabels = {
-  empty: "Cart",
-  withCount: "Cart, {{count}} items",
-};
 
 interface CartPayload {
   cart?: { lineItems?: CachedLineItem[] | null } | null;
@@ -66,7 +61,7 @@ function readCachedCount(): number {
   }
 }
 
-export function CartBadge({ labels = DEFAULT_LABELS, href = "/cart" }: CartBadgeProps = {}) {
+export function CartBadge({ labels, href = "/cart" }: CartBadgeProps) {
   // SSR pinta el link con 0; el conteo cacheado recién entra en el efecto para
   // no desincronizar el hidratación.
   const [count, setCount] = useState(0);

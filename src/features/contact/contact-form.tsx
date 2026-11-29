@@ -20,19 +20,10 @@ export interface ContactFormLabels {
   invalid: string;
 }
 
-const DEFAULT_LABELS: ContactFormLabels = {
-  successTitle: "Thank you — message received.",
-  successBody: "We read every note from the greenhouse and reply within one business day.",
-  sending: "Sending…",
-  send: "Send message",
-  error: "Something went wrong. Please try again.",
-  invalid: "Invalid value",
-};
-
 interface ContactFormProps {
   formId: string;
   fields: ContactFormField[];
-  labels?: Partial<ContactFormLabels>;
+  labels: ContactFormLabels;
 }
 
 interface FieldError {
@@ -62,8 +53,7 @@ function readFieldErrors(error: unknown, invalidLabel: string): Record<string, s
 const inputClass =
   "w-full rounded-sm border border-rule bg-paper-warm px-3 py-2 text-sm text-ink placeholder:text-mute transition-colors duration-500 ease-fluid focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-export function ContactForm({ formId, fields, labels: labelOverrides }: ContactFormProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
+export function ContactForm({ formId, fields, labels }: ContactFormProps) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});

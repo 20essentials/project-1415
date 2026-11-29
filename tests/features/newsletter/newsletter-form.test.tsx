@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { NewsletterForm } from '@/features/newsletter/newsletter-form';
+import { NewsletterForm, type NewsletterLabels } from '@/features/newsletter/newsletter-form';
 
 const submitForm = vi.fn();
 
@@ -13,8 +13,18 @@ afterEach(() => {
   submitForm.mockReset();
 });
 
+const labels: NewsletterLabels = {
+  label: 'Email address',
+  placeholder: 'you@example.com',
+  submit: 'Subscribe',
+  sending: 'Subscribing…',
+  success: "You're on the list. Welcome to the greenhouse.",
+  error: 'Something went wrong. Please try again.',
+  invalid: 'Enter a valid email address.',
+};
+
 const renderForm = () => {
-  render(<NewsletterForm formId="newsletter-1" />);
+  render(<NewsletterForm formId="newsletter-1" labels={labels} />);
   const input = screen.getByLabelText('Email address');
   const form = input.closest('form') as HTMLFormElement;
   return { input, form };

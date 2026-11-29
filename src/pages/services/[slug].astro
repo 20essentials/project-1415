@@ -56,7 +56,10 @@ const bookingFields: BookingField[] = BOOKING_FORM_FIELDS.map((field) => ({
   required: field.required,
 }));
 
-const bookingLabels: WorkshopBookingLabels = {
+const bookingLabels: Omit<
+  WorkshopBookingLabels,
+  'submitOnline' | 'submittingOnline' | 'checkoutUnavailable' | 'offlineUnavailable' | 'payOffline' | 'cancelledBanner' | 'retryBooking'
+> = {
   selectDate: t('services.select-date'),
   selectTime: t('services.select-time'),
   loadingTimes: t('services.loading-times'),

@@ -62,7 +62,7 @@ function formatOccurrence(localStart: string): string {
         <div>
           <dt class="text-xs font-medium tracking-widest text-mute uppercase">{t('dining.detail.duration-label')}</dt>
           <dd class="mt-1 font-display text-lg text-ink">
-            {experience?.schedule?.durationInMinutes ? t('dining.duration', { minutes: experience.schedule.durationInMinutes }) : '—'}
+            {experience?.schedule?.durationInMinutes ? t('dining.detail.duration', { minutes: experience.schedule.durationInMinutes }) : '—'}
           </dd>
         </div>
       </dl>
@@ -128,6 +128,7 @@ function formatOccurrence(localStart: string): string {
           labels={{
             pickDate: t('dining.form.pick-date'),
             pickParty: t('dining.form.party'),
+            loading: t('dining.form.loading'),
             noOccurrences: t('dining.next-tba'),
             detailsTitle: t('dining.form.details'),
             firstName: t('dining.field.first-name'),
@@ -140,6 +141,7 @@ function formatOccurrence(localStart: string): string {
             formError: t('dining.form.error'),
             success: t('dining.form.success'),
             requested: t('dining.form.requested'),
+            retry: t('dining.form.retry'),
             timezoneNote: t('dining.form.timezone'),
           }}
         />

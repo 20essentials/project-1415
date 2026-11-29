@@ -19,20 +19,20 @@ export interface WorkshopBookingLabels {
   detailsTitle: string;
   submit: string;
   submitting: string;
-  submitOnline?: string;
-  submittingOnline?: string;
+  submitOnline: string;
+  submittingOnline: string;
   formError: string;
   invalid: string;
   timezoneNote: string;
-  checkoutUnavailable?: string;
-  offlineUnavailable?: string;
-  payOffline?: string;
-  cancelledBanner?: string;
-  retryBooking?: string;
-  prevMonth?: string;
-  nextMonth?: string;
-  waitlist?: WaitlistJoinLabels;
-  fullSlot?: string;
+  checkoutUnavailable: string;
+  offlineUnavailable: string;
+  payOffline: string;
+  cancelledBanner: string;
+  retryBooking: string;
+  prevMonth: string;
+  nextMonth: string;
+  waitlist: WaitlistJoinLabels;
+  fullSlot: string;
 }
 
 interface WorkshopBookingProps {
@@ -40,7 +40,7 @@ interface WorkshopBookingProps {
   timeZone: string;
   locale: string;
   fields: BookingField[];
-  labels?: Partial<WorkshopBookingLabels>;
+  labels: WorkshopBookingLabels;
   allowOnlinePayment?: boolean;
   allowOfflinePayment?: boolean;
 }
@@ -76,30 +76,6 @@ interface BookingResponse {
 const MONTH_VIEW_LIMIT = 6;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const DEFAULT_LABELS: WorkshopBookingLabels = {
-  selectDate: "Pick a date",
-  selectTime: "Pick a time",
-  loadingTimes: "Loading times…",
-  noTimes: "No times available on this day — try another date.",
-  timesError: "We couldn’t load the times. Please try again.",
-  retry: "Try again",
-  detailsTitle: "Your details",
-  submit: "Reserve my spot",
-  submitting: "Reserving…",
-  submitOnline: "Book & pay",
-  submittingOnline: "Redirecting…",
-  formError: "Something went wrong. Please try again.",
-  invalid: "Invalid value",
-  timezoneNote: "Times are shown in the greenhouse’s local time.",
-  checkoutUnavailable: "Online checkout isn’t available right now.",
-  offlineUnavailable:
-    "Online checkout isn’t available and this workshop can’t be paid on site. Please contact us to book.",
-  payOffline: "Reserve (pay on site)",
-  cancelledBanner: "Your spot isn't reserved yet",
-  retryBooking: "Try booking again",
-  prevMonth: "Previous month",
-  nextMonth: "Next month",
-};
 
 const inputClass =
   "w-full rounded-sm border border-rule bg-paper-warm px-3 py-2 text-sm text-ink placeholder:text-mute transition-colors duration-500 ease-fluid focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -167,11 +143,10 @@ export function WorkshopBooking({
   timeZone,
   locale,
   fields,
-  labels: labelOverrides,
+  labels,
   allowOnlinePayment = false,
   allowOfflinePayment = false,
 }: WorkshopBookingProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const [paymentMode, setPaymentMode] = useState<'online' | 'offline'>(allowOnlinePayment ? 'online' : 'offline');
   const [checkoutUnavailable, setCheckoutUnavailable] = useState(false);
   const [offlineUnavailable, setOfflineUnavailable] = useState(false);
@@ -335,7 +310,7 @@ export function WorkshopBooking({
               type="button"
               onClick={() => moveMonth(-1)}
               disabled={isMonthNavDisabled(-1)}
-              aria-label={labels.prevMonth ?? DEFAULT_LABELS.prevMonth}
+              aria-label={labels.prevMonth}
               className="inline-flex size-9 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors duration-500 ease-fluid hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span aria-hidden="true">‹</span>
@@ -347,7 +322,7 @@ export function WorkshopBooking({
               type="button"
               onClick={() => moveMonth(1)}
               disabled={isMonthNavDisabled(1)}
-              aria-label={labels.nextMonth ?? DEFAULT_LABELS.nextMonth}
+              aria-label={labels.nextMonth}
               className="inline-flex size-9 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors duration-500 ease-fluid hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span aria-hidden="true">›</span>
@@ -459,7 +434,7 @@ export function WorkshopBooking({
                     }`}
                   >
                     {slot.localStartDate.slice(11, 16)}
-                    {isFull && <span className="ml-2 text-xs">{labels.fullSlot ?? "Full"}</span>}
+                    {isFull && <span className="ml-2 text-xs">{labels.fullSlot}</span>}
                   </button>
                 );
               })}
@@ -557,14 +532,14 @@ export function WorkshopBooking({
 
             {checkoutUnavailable && (
               <p role="status" className="text-sm text-mute">
-                {labels.checkoutUnavailable ?? DEFAULT_LABELS.checkoutUnavailable}
+                {labels.checkoutUnavailable}
               </p>
             )}
 
             {submitState === "error" && (
               <p role="alert" className="text-sm text-error">
                 {offlineUnavailable
-                  ? labels.offlineUnavailable ?? DEFAULT_LABELS.offlineUnavailable
+                  ? labels.offlineUnavailable
                   : labels.formError}
               </p>
             )}

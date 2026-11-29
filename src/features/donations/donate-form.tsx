@@ -17,25 +17,13 @@ export interface DonateFormLabels {
   error: string;
 }
 
-const DEFAULT_LABELS: DonateFormLabels = {
-  amountLegend: "Choose an amount",
-  custom: "Choose your own",
-  customPlaceholder: "25.00",
-  minimumNote: "Minimum {{amount}}.",
-  submit: "Donate {{amount}}",
-  submitDefault: "Donate",
-  submitting: "Redirecting to secure checkout…",
-  invalid: "Please enter a valid amount.",
-  error: "Could not start the donation. Please try again.",
-};
-
 export interface DonateFormProps {
   presets: DonationPreset[];
   customAmountEnabled: boolean;
   minimumAmount: string | null;
   minimumFormattedAmount: string | null;
   language: string;
-  labels?: Partial<DonateFormLabels>;
+  labels: DonateFormLabels;
 }
 
 export function DonateForm({
@@ -44,9 +32,8 @@ export function DonateForm({
   minimumAmount,
   minimumFormattedAmount,
   language,
-  labels: labelOverrides,
+  labels,
 }: DonateFormProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
 
   const [presetId, setPresetId] = useState<string>(presets[0]?.id ?? "");
   const [usingCustom, setUsingCustom] = useState<boolean>(presets.length === 0);
