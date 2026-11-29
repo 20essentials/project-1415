@@ -117,6 +117,7 @@ Estas reglas existen porque ya cometí cada error. No son estilo, son calidad.
 - "Verificar" exige ejecutar la comprobación concreta de lo que se afirma: si digo que no quedan clases no canónicas, tengo que correr el chequeo que las detecta (diagnósticos del language server de Tailwind) o revisar el CSS compilado, no mi memoria.
 - Antes de reportar, declarar **qué** se verificó y **cómo** (comando + resultado). Si algo no se pudo verificar, decirlo explícitamente en vez de presentarlo como hecho.
 - No afirmar hechos de los que no estoy seguro (p. ej. "esta clase no tiene equivalente canónico") sin comprobarlos. Un dato inventado presentado como certeza es peor que admitir la duda.
+- **Cero errores de consola en servidor y cliente es requisito, no warning tolerable.** Antes de reportar cualquier cambio, capturar `console.error`, `pageerror`, `requestfailed` y el stdout/stderr del servidor; si hay errores, arreglarlos o decir explícitamente que queda roto. No dar un trabajo por terminado con errores en consola.
 
 ### Features visuales: siempre screenshot + pedir revisión
 
