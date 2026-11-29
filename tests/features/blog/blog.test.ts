@@ -128,6 +128,7 @@ describe('blog data access', () => {
   it('queries only the posts of the requested language', async () => {
     queryPosts.mockReturnValue(chain([wixPost]));
     queryCategories.mockReturnValue(chain([wixCategory]));
+    getScaledToFillImageUrl.mockReturnValue('https://static.wixstatic.com/media/abc/v1/fill/w_1200,h_800/abc.jpg');
 
     await listBlogPosts(20, 'it');
 

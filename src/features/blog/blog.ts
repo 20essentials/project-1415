@@ -36,6 +36,9 @@ interface PostMediaImage {
   height?: number;
 }
 
+type HeroImage = string | PostMediaImage;
+type HeroImageMap = Map<string, HeroImage>;
+
 interface PostRecord {
   _id?: string;
   title?: string;
@@ -47,7 +50,8 @@ interface PostRecord {
   pinned?: boolean;
   categoryIds?: string[];
   language?: string | null;
-  media?: { wixMedia?: { image?: string | PostMediaImage }; displayed?: boolean; altText?: string | null } | null;
+  translationId?: string | null;
+  media?: { wixMedia?: { image?: HeroImage }; displayed?: boolean; altText?: string | null } | null;
   richContent?: unknown;
   metrics?: { comments?: number | null } | null;
 }
@@ -85,7 +89,7 @@ const HERO_WIDTH = 1200;
 
 // Fill-only scale, never crop: matching the fill URL's height to the natural
 // ratio (the transform returns "missing h" when height is absent).
-function resolveHero(image: string | PostMediaImage | null | undefined): BlogPost['hero'] {
+function resolveHero(image: HeroImage | null | undefined): BlogPost['hero'] {
   if (image == null) return null;
   const natural = naturalDimensions(image);
   if (!natural) return null;
@@ -102,7 +106,7 @@ function resolveHero(image: string | PostMediaImage | null | undefined): BlogPos
   return url ? { url, width: HERO_WIDTH, height } : null;
 }
 
-function naturalDimensions(image: string | PostMediaImage | null | undefined): { width: number; height: number } | null {
+function naturalDimensions(image: HeroImage | null | undefined): { width: number; height: number } | null {
   if (!image) return null;
   if (typeof image === 'object') {
     const { width, height } = image;
@@ -129,13 +133,17 @@ function toDate(value: Date | string | null | undefined): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function toPost(record: PostRecord, labelsById: Map<string, string>): BlogPost {
+function toPost(
+  record: PostRecord,
+  labelsById: Map<string, string>,
+  fallbackHero: HeroImage | null = null,
+): BlogPost {
   return {
     id: record._id ?? '',
     title: record.title ?? '',
     slug: record.slug ?? '',
     excerpt: record.excerpt ?? '',
-    hero: resolveHero(record.media?.wixMedia?.image ?? null),
+    hero: resolveHero(record.media?.wixMedia?.image ?? fallbackHero),
     firstPublishedDate: toDate(record.firstPublishedDate),
     minutesToRead: typeof record.minutesToRead === 'number' ? record.minutesToRead : null,
     featured: record.featured === true,
@@ -167,6 +175,31 @@ async function categoryLabelsById(ids: string[], language: string): Promise<Map<
   return labelsById;
 }
 
+async function primaryHeroImages(): Promise<HeroImageMap> {
+  const result = await queryPostsElevated()
+    .eq('language', PRIMARY_LOCALE)
+    .limit(100)
+    .find();
+  const map: HeroImageMap = new Map();
+  for (const record of result.items ?? []) {
+    const image = record.media?.wixMedia?.image ?? null;
+    if (record.translationId && image) map.set(record.translationId, image);
+  }
+  return map;
+}
+
+async function heroFallbacks(records: PostRecord[], language: string): Promise<HeroImageMap> {
+  const empty: HeroImageMap = new Map();
+  if (language === PRIMARY_LOCALE || records.length === 0) return empty;
+  if (!records.some((record) => !resolveHero(record.media?.wixMedia?.image ?? null))) return empty;
+  try {
+    return await primaryHeroImages();
+  } catch (error) {
+    console.error('[blog] primary hero lookup failed:', error);
+    return empty;
+  }
+}
+
 export async function listBlogPosts(limit = 50, language: string = PRIMARY_LOCALE): Promise<BlogPost[]> {
   try {
     const result = await queryPostsElevated({ fieldsets: ['URL', 'METRICS'] })
@@ -174,8 +207,13 @@ export async function listBlogPosts(limit = 50, language: string = PRIMARY_LOCAL
       .limit(limit)
       .find();
     const records = (result.items ?? []).map((record) => ({ ...record, _id: record._id ?? '' }));
-    const labelsById = await categoryLabelsById(records.flatMap((record) => record.categoryIds ?? []), language);
-    return records.map((record) => toPost(record, labelsById)).filter((post) => post.slug.length > 0);
+    const [labelsById, fallbackImages] = await Promise.all([
+      categoryLabelsById(records.flatMap((record) => record.categoryIds ?? []), language),
+      heroFallbacks(records, language),
+    ]);
+    return records
+      .map((record) => toPost(record, labelsById, fallbackImages.get(record.translationId ?? '') ?? null))
+      .filter((post) => post.slug.length > 0);
   } catch (error) {
     console.error('[blog] posts query failed:', error);
     return [];
@@ -196,8 +234,11 @@ export async function getBlogPostBySlug(slug: string, language: string = PRIMARY
       .find();
     const record = result.items?.[0];
     if (!record) return null;
-    const labelsById = await categoryLabelsById(record.categoryIds ?? [], language);
-    return toPost(record, labelsById);
+    const [labelsById, fallbackImages] = await Promise.all([
+      categoryLabelsById(record.categoryIds ?? [], language),
+      heroFallbacks([record], language),
+    ]);
+    return toPost(record, labelsById, fallbackImages.get(record.translationId ?? '') ?? null);
   } catch (error) {
     console.error(`[blog] post lookup "${slug}" failed:`, error);
     return null;
@@ -258,11 +299,14 @@ export async function relatedPosts(
       .eq('language', language)
       .limit(limit + 10)
       .find();
-    const labelsById = await categoryLabelsById(categoryIds, language);
+    const [labelsById, fallbackImages] = await Promise.all([
+      categoryLabelsById(categoryIds, language),
+      heroFallbacks(result.items ?? [], language),
+    ]);
     return (result.items ?? [])
       .filter((record) => record._id && record._id !== excludeId)
       .slice(0, limit)
-      .map((record) => toPost(record, labelsById));
+      .map((record) => toPost(record, labelsById, fallbackImages.get(record.translationId ?? '') ?? null));
   } catch (error) {
     console.error('[blog] related posts query failed:', error);
     return [];
