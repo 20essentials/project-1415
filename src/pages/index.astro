@@ -12,6 +12,7 @@ import { listStoreCategories } from '@/features/product-catalog/categories';
 import ProductCard from '@/features/product-catalog/product-card.astro';
 import RatingStars from '@/features/reviews/rating-stars.astro';
 import { site } from '@/shared/site';
+import { getSiteMedia } from '@/shared/site-media';
 import { queryGuides } from '@/features/journal/journal';
 import { getFeaturedReviews } from '@/features/reviews/reviews';
 import { getDonationCampaign } from '@/features/donations/donations';
@@ -21,6 +22,7 @@ import { useTranslation, localize, currentLanguage } from '@/shared/i18n';
 import AnalyticsView from '@/shared/analytics-view.astro';
 
 const { t } = useTranslation();
+const media = getSiteMedia();
 
 const claims = [
   {
@@ -94,7 +96,7 @@ try {
 
 <Layout>
   <AnalyticsView event="CustomEvent" payload={{ eventCategory: 'Page', eventAction: 'ViewHome' }} />
-  <link slot="head" rel="preload" as="image" href={site.paseo.stops[0].poster} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={media.paseoInicioPoster ?? ''} fetchpriority="high" />
   <ScrollWorld />
 
   <section class="relative z-2 bg-paper px-4 py-20 text-ink sm:px-8 lg:px-20 lg:py-28">

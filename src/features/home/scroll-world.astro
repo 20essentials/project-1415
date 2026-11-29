@@ -1,8 +1,20 @@
 ---
 import { site } from '@/shared/site';
 import { useTranslation, localize } from '@/shared/i18n';
+import { getSiteMedia } from '@/shared/site-media';
 
 const { t } = useTranslation();
+const media = getSiteMedia();
+
+const posters: Record<string, string> = {
+  inicio: media.paseoInicioPoster ?? '',
+  instinct: media.paseoInstinctPoster ?? '',
+  collection: media.paseoCollectionPoster ?? '',
+  proof: media.paseoProofPoster ?? '',
+  care: media.paseoCarePoster ?? '',
+  'como-funciona': media.paseoHowItWorksPoster ?? '',
+  'tu-casa': media.paseoYourSpacePoster ?? '',
+};
 
 const stops = site.paseo.stops.map((stop) => {
   const steps = 'steps' in stop ? stop.steps.map((step) => t(step)) : undefined;
@@ -32,25 +44,25 @@ const world = {
   diveScrollMobile: 0.6,
   connScrollMobile: 0.25,
   connectors: [
-    '/videos/v1.mp4',
-    '/videos/v2.mp4',
-    '/videos/v3.mp4',
-    '/videos/v4.mp4',
-    '/videos/v5.mp4',
+    media.connectorV1 ?? '',
+    media.connectorV2 ?? '',
+    media.connectorV3 ?? '',
+    media.connectorV4 ?? '',
+    media.connectorV5 ?? '',
     null
   ],
   connectorsMobile: [
-    '/videos-mobile/v1.mp4',
-    '/videos-mobile/v2.mp4',
-    '/videos-mobile/v3.mp4',
-    '/videos-mobile/v4.mp4',
-    '/videos-mobile/v5.mp4',
+    media.connectorMobileV1 ?? '',
+    media.connectorMobileV2 ?? '',
+    media.connectorMobileV3 ?? '',
+    media.connectorMobileV4 ?? '',
+    media.connectorMobileV5 ?? '',
     null
   ],
   sections: stops.map((stop, i) => ({
     id: stop.id,
     label: stop.label,
-    still: stop.poster,
+    still: posters[stop.id] ?? '',
     focusX: stop.focus,
     titleTag: i === 0 ? 'h1' : 'h2',
     eyebrow: stop.eyebrow,
