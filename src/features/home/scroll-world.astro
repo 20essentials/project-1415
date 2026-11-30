@@ -13,7 +13,6 @@ const posters: Record<string, string> = {
   proof: media.paseoProofPoster ?? '',
   care: media.paseoCarePoster ?? '',
   'como-funciona': media.paseoHowItWorksPoster ?? '',
-  'tu-casa': media.paseoYourSpacePoster ?? '',
 };
 
 const stops = site.paseo.stops.map((stop) => {
@@ -48,16 +47,14 @@ const world = {
     media.connectorV2 ?? '',
     media.connectorV3 ?? '',
     media.connectorV4 ?? '',
-    media.connectorV5 ?? '',
-    null
+    media.connectorV5 ?? ''
   ],
   connectorsMobile: [
     media.connectorMobileV1 ?? '',
     media.connectorMobileV2 ?? '',
     media.connectorMobileV3 ?? '',
     media.connectorMobileV4 ?? '',
-    media.connectorMobileV5 ?? '',
-    null
+    media.connectorMobileV5 ?? ''
   ],
   sections: stops.map((stop, i) => ({
     id: stop.id,
