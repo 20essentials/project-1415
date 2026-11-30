@@ -64,5 +64,14 @@ const siteCopyData = serializeSiteCopyForClient();
     <Footer />
     <ConsentBanner />
     {!noindex && <SmartChat client:idle transition:persist="smart-chat" />}
+    <script>
+      import { mountSmoothScroll } from '@/shared/smooth-scroll';
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => mountSmoothScroll(), { timeout: 1500 });
+      } else {
+        setTimeout(() => mountSmoothScroll(), 200);
+      }
+      document.addEventListener('astro:page-load', () => mountSmoothScroll());
+    </script>
   </body>
 </html>

@@ -17,6 +17,9 @@
     engine owns its own passive scroll rAF — do not add another.
    ========================================================================== */
 
+import Snap from 'lenis/snap';
+import { onLenisReady, scrollToY } from '@/shared/smooth-scroll';
+
 export function mountScrollWorld(container, config) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -35,6 +38,10 @@ export function mountScrollWorld(container, config) {
   const CROSSFADE = (config.crossfade != null) ? config.crossfade : 0.12;  // seam dissolve width (vh)
   const N = SECTIONS.length;
   if (!N) return;
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  let destroyed = false;
 
   injectCSS();
   container.classList.add('sw-root');
@@ -148,11 +155,64 @@ export function mountScrollWorld(container, config) {
   const lingerEase = (x, L) => { L = clamp(L); const c = x - 0.5; return (1 - L) * x + L * (4 * c * c * c + 0.5); };
   let vh = window.innerHeight, stageX = 0, totalW = 0, activeIndex = -1, ticking = false;
   let laidOutW = window.innerWidth;   // width the current layout was computed at (see onResize)
+  let snap = null, snapActive = false, unsubscribeLenis = null;
+  let removeSnapPoints = [];
+  const SNAP_EASE = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 
   const segWidth = (s) => {
     if (s.kind !== 'dive') return isMobile() ? CONN_W_M : CONN_W;
     return isMobile() ? (s.scrollMobile || DIVE_W_M) : (s.scroll || DIVE_W);
   };
+
+  const heroTop = () => container.getBoundingClientRect().top + window.scrollY;
+  const snapEnd = () => heroTop() + totalW * vh + vh;
+
+  function heroSnapPoints() {
+    const top = heroTop();
+    const points = [top];
+    for (let i = 1; i < N; i++) {
+      const seg = SECTIONS[i]._seg;
+      points.push(top + seg.start + (seg.end - seg.start) / 2);
+    }
+    points.push(top + totalW * vh + vh);
+    return points;
+  }
+
+  function syncSnap() {
+    if (!snap) return;
+    const y = window.scrollY;
+    const active = y >= heroTop() - 1 && y <= snapEnd() + 1;
+    if (active === snapActive) return;
+    snapActive = active;
+    if (active) snap.start(); else snap.stop();
+  }
+
+  function applySnapPoints() {
+    if (!snap) return;
+    for (const remove of removeSnapPoints) remove();
+    removeSnapPoints = heroSnapPoints().map(value => snap.add(value));
+    syncSnap();
+  }
+
+  unsubscribeLenis = onLenisReady((instance) => {
+    snap = new Snap(instance, {
+      type: 'lock',
+      duration: 0.9,
+      easing: SNAP_EASE,
+      debounce: 0,
+      distanceThreshold: Number.POSITIVE_INFINITY,
+    });
+    snap.stop();
+    snapActive = false;
+    applySnapPoints();
+    return () => {
+      for (const remove of removeSnapPoints) remove();
+      removeSnapPoints = [];
+      snap?.destroy();
+      snap = null;
+      snapActive = false;
+    };
+  });
 
   function layout() {
     vh = window.innerHeight;
@@ -163,12 +223,18 @@ export function mountScrollWorld(container, config) {
     totalW = off;
     track.style.height = (totalW * vh + vh) + 'px';   // +1vh so the last flight completes
     container.style.minHeight = track.style.height;   // matches the pre-paint reserve in scroll-world.astro
+    applySnapPoints();
     read();
   }
 
   function jumpTo(i) {
+    const top = heroTop();
+    if (i === 0) {
+      scrollToY(top);
+      return;
+    }
     const seg = SECTIONS[i]._seg;
-    window.scrollTo({ top: seg.start + (seg.end - seg.start) * 0.5, behavior: reduce ? 'auto' : 'smooth' });
+    scrollToY(top + seg.start + (seg.end - seg.start) * 0.5);
   }
 
   function loadClip(s) {
@@ -197,6 +263,7 @@ export function mountScrollWorld(container, config) {
 
   function read() {
     const y = window.scrollY || window.pageYOffset;
+    syncSnap();
     const fade = CROSSFADE * vh;
     let ci = 0;
     for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i;
@@ -244,7 +311,9 @@ export function mountScrollWorld(container, config) {
         s.target = s.linger ? lingerEase(local, s.linger) : local;
         let outside = 0;
         if (y < s.start) outside = s.start - y; else if (y > s.end) outside = y - s.end;
-        const op = smooth(1 - outside / fade);
+        // The 1vh tail before the next section has no overlay yet: fading the final
+        // still there leaves an empty frame, so it stays until the section covers it.
+        const op = i === NSEG - 1 ? 1 : smooth(1 - outside / fade);
         s.el.style.opacity = op; s.visible = op > 0.001;
         s.el.style.zIndex = (i === ci) ? '120' : String(100 + Math.round(op * 10));
         s.el.style.clipPath = '';
@@ -262,7 +331,7 @@ export function mountScrollWorld(container, config) {
       const before = y < seg.start, after = y > seg.end;
       let cop;
       if (i === 0) cop = after ? 0 : smooth(1 - pr / 0.62);            // greets on landing
-      else if (i === N - 1) cop = before ? 0 : smooth(pr / 0.4);       // holds CTA at the end
+      else if (i === N - 1) cop = before ? 0 : smooth(pr / 0.4);       // stays until the next section covers it
       else cop = (before || after) ? 0 : smooth(1 - Math.abs(pr - 0.5) / 0.5);
       const c = copies[i];
       c.style.opacity = cop;
@@ -286,6 +355,7 @@ export function mountScrollWorld(container, config) {
   }
 
   function raf() {
+    if (destroyed) return;
     const eps = isMobile() ? 0.02 : 0.008;   // coarser seek step on phones = fewer decodes
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
@@ -318,12 +388,12 @@ export function mountScrollWorld(container, config) {
     userReady = true;
     SEGMENTS.forEach(s => primeVideo(s.video));
   }
-  window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
-  window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
+  window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true, signal });
+  window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true, signal });
 
   // Particles are a per-frame cost we can't afford alongside video scrubbing on a phone.
   seedParticles(particles, reduce || coarse);
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(read); } }, { passive: true });
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(read); } }, { passive: true, signal });
   // Mobile browsers fire `resize` every time the URL bar slides in/out. Re-running
   // layout() there rebuilds the track height and yanks the scroll position, so on
   // touch we ignore height-only changes and only relayout when the width actually
@@ -333,11 +403,20 @@ export function mountScrollWorld(container, config) {
     if (coarse && window.innerWidth === laidOutW) return;
     layout();
   }
-  window.addEventListener('resize', onResize);
-  window.addEventListener('orientationchange', layout);
-  window.addEventListener('load', layout);
+  window.addEventListener('resize', onResize, { signal });
+  window.addEventListener('orientationchange', layout, { signal });
+  window.addEventListener('load', layout, { signal });
+  document.addEventListener('astro:before-swap', cleanup, { signal });
+  window.addEventListener('pagehide', cleanup, { signal });
   layout();
   requestAnimationFrame(raf);
+
+  function cleanup() {
+    if (destroyed) return;
+    destroyed = true;
+    controller.abort();
+    unsubscribeLenis?.();
+  }
 
   // ---- helpers ----
   function el(tag, cls) { const n = document.createElement(tag); if (cls) n.className = cls; return n; }
