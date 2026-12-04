@@ -1,8 +1,8 @@
 ---
-description: Commitea, valida, publica en Wix y pushea a origin/main
+description: Commitea y pushea a origin/main; el CI valida y publica en Wix
 ---
 
-Commitea todo el trabajo pendiente, valida en local, publica en Wix y haz `git push origin main`. En este repo **no hay workflow de CI**: ejecuta `npm run check`, `npm test` y el release aquí; no los delegues.
+Commitea todo el trabajo pendiente y haz `git push origin main`. **No ejecutes tests, build ni release en local**: `.github/workflows/ci.yml` corre `check`, unit, E2E y build en GitHub Actions, y publica en Wix (`npx @wix/cli release`) solo si todo pasa en un push a `main`.
 
 ## Fase 1 — Commits
 
@@ -32,21 +32,15 @@ Solo cuando el commit no se explica en una línea: línea en blanco tras el subj
 - Antes de commitear revisa el diff efectivo que vas a stageear (`git diff --cached`): no commitees archivos ajenos al grupo ni touches accidentales (`package-lock.json` por `patch-package` solo entra si el grupo toca deps).
 - NO commitear nunca: `.wix/`, `.tmp/`, `node_modules/`, `.env`, `.opencode/opencode.json`, nada en `.gitignore`.
 
-## Fase 2 — Validación local
+## Fase 2 — Push y CI
 
-6. Ejecuta en orden `npm run check`, `npm test` y `npm run build`. Si algo falla, detente: arregla y crea un commit nuevo; no sigas al release ni al push.
-7. No corras E2E salvo que el cambio toque rutas o navegación; si lo haces, usa `npm run test:e2e` y reporta los fallos antes de publicar.
+6. `git fetch origin`. Si `main` está adelantada respecto a `origin/main`, haz `git push origin main`.
+7. Si el push es rechazado (remoto adelantado), NO hagas force-push: avisa y pregunta cómo proceder (pull/rebase).
+8. Espera el run de CI del commit pusheado (`gh run list --branch main --limit 1 --json databaseId,headSha,status,conclusion`, luego `gh run watch <databaseId>`) y confirma que `check`, unit, E2E y build están en verde. El release corre solo en push a `main`; si un test falla, el release no se ejecuta.
+9. Si el CI falla, revisa `gh run view <databaseId> --log-failed`, arregla la causa y crea un commit nuevo. No publiques ni fuerces nada en local.
 
-## Fase 3 — Release en Wix
+## Nota E2E
 
-8. Publica con `CI=1 npx wix release`. El CLI instalado **no tiene `wix deploy`**: no lo intentes. Captura la línea `Site published on <url>`.
-9. Verifica el sitio publicado: `curl -sS -o /dev/null -w "%{http_code}" <url>/`, `<url>/es` y `<url>/it` deben dar `200`.
-10. Cierra siempre el puerto 4321: mata el proceso que escucha y confirma que responde `000` o no responde.
-11. Obtén el `siteId` de `wix.config.json` y ten listo el dashboard `https://manage.wix.com/dashboard/<SITE_ID>`.
+Playwright levanta `npx wix dev` a través de `scripts/dev-pty.mjs` (PTY), no `npm run dev` directo: la UI de Ink de `wix dev` necesita TTY y en CI no interactivo crashea, y todos los tests dan `ERR_CONNECTION_REFUSED`. Si diagnosticas E2E en local, usa `CI=true npm run test:e2e` para que Playwright arranque su propio server y cierra el 4321 al terminar.
 
-## Fase 4 — Push a origin/main
-
-12. `git fetch origin` y, si `main` está adelantada respecto a `origin/main`, haz `git push origin main`. No hagas push antes de que el release haya terminado bien.
-13. Si el push es rechazado (remoto adelantado), NO hagas force-push: avisa y pregunta cómo proceder (pull/rebase).
-
-Al terminar, muestra: hashes de los commits creados (uno por línea), hash del último commit pusheado, estado de la rama, URL publicada y link del dashboard.
+Al terminar, muestra: hashes de los commits creados (uno por línea), hash del último commit pusheado, estado de la rama, URL y resultado del run de CI. Si el release pasó, incluye la URL publicada (`https://petals-d960960gm-0609.wix-site-host.com`) y el dashboard (`https://manage.wix.com/dashboard/<SITE_ID>`, con el `siteId` de `wix.config.json`).
