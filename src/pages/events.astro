@@ -16,6 +16,7 @@ function formatEventDate(event: EventInfo): string {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
+      year: 'numeric',
       timeZone: event.timeZoneId || 'UTC',
     }).format(new Date(event.startUtc));
   } catch {
