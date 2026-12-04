@@ -13,7 +13,7 @@ Con la app **Wix Gift Cards** ya instalada, `/gift-cards` deja de depender del p
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/gift-cards/gift-cards.ts` (`getGiftCardProduct()` — probe REST `POST /gift-cards/v1/gift-card-products/query` con `httpClient.fetchWithAuth`, memoizado), `src/features/gift-cards/gift-card-purchase.tsx` (`currentCart.addToCurrentCart` con `catalogReference` + `giftingInfo`), `src/pages/gift-cards.astro`, `.wix/seeded.json` (bloque `gift-cards`).
 - **App ya instalada (AGENTS.md + `.wix/seeded.json`):** `appDefId` `d80111c5-a0f4-47a8-b63a-65b54d774a27`, instancia `457bf786-625b-4ca7-93a4-3fdd5878d1e2`, producto **"eGift Card"** `34e53e4e-a329-4aef-b4b2-6f4350f944e2` con 5 preset variants. **No** reinstalar si ya está.
 - **API (verificar en `node_modules/@wix/auto_sdk_stores_products-v-3` y `node_modules/@wix/ecom`):** el producto del gift card vive en el catálogo con `appId` de la app. Confirmar el método SDK correcto para leerlo (`products.queryProducts` filtrando por el `appId`/`id`, o el paquete que exponga el catálogo de gift cards) antes de escribir código — no asumir el shape.

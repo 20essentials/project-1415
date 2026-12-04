@@ -19,7 +19,7 @@ Bookings sin código nuevo.
   waitlist evita perder la demanda de sesiones agotadas.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless`.
 - **API confirmada en research ([About the Waitlist API](https://dev.wix.com/docs/api-reference/business-solutions/bookings/bookings/waitlist/api-overview)):
   - `POST https://www.wixapis.com/bookings/v1/waitlist/register` — body:
     `waitingResource` (**token cifrado de la session**, el mismo string largo que el

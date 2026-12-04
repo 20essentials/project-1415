@@ -13,7 +13,7 @@ Entregar un flujo de workshops (talleres) con Wix Bookings: instalar la app, cre
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Apps / SDK:** `@wix/bookings` (cuando aplique). Usar `auth.elevate` solo si hace falta acceder a datos vía backend/seed context. No inventar IDs.
 - **Estado (inspeccionar antes de empezar):** `src/pages/`, `src/components/`, `.opencode/commands/`, `ROADMAP.md`, `.wix/seeded.json`, `src/layouts/nav.astro`, `src/translations.json`.
 

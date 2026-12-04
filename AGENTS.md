@@ -188,6 +188,7 @@ Estas reglas existen porque ya cometí cada error. No son estilo, son calidad.
 - Todo comando o skill se instala **solo** dentro de `.opencode/` de este proyecto. Nunca en rutas globales (`~/.config/opencode/`, `~/.claude/`, `~/.agents/`) ni en otros proyectos.
 - Comandos → `.opencode/commands/<nombre>.md`. Skills → `.opencode/skills/<nombre>/SKILL.md` (la carpeta del skill debe llevar el mismo `name` que su frontmatter).
 - Al instalar desde un repo externo: clonar en un temporal, copiar **solo** la carpeta del skill (no el repo entero) con `SKILL.md` + sus `references/`, y verificar que el frontmatter tenga `name` y `description`.
+- Skills Wix (`@wix/agent-skills`, que viene con `@wix/cli`): `npm i` las copia a `.opencode/skills/` con `scripts/install-skills.mjs` (postinstall). Refrescar con `npm run skills:update`; no pisa skills mantenidas a mano (p. ej. `wix-headless-kit`).
 - Recordar al usuario reiniciar opencode después de instalar: la config y los skills se cargan al arrancar.
 
 ## Flujo de trabajo por comandos
@@ -196,5 +197,5 @@ Estas reglas existen porque ya cometí cada error. No son estilo, son calidad.
 - `ROADMAP.md` (raíz) lleva el estado del backlog: `pending` → `materialized` → `✅ done`. Cada paso se marca `✅ done` al terminar.
 - Cuando no exista el siguiente `step-N`, ejecutar `/generate-next-steps`: materializa los próximos items `pending` del roadmap con la plantilla fija.
 - **Marca:** Petals & Predators — e-commerce en inglés (plantas carnívoras + flores). Design system en `DESIGN.md` (frontmatter = tokens canónicos; body = captura de referencia).
-- **Recetas Wix:** skill `wix-headless` (`C:\Users\amoil\.agents\skills\wix-headless`) y skill `wix-manage` (apps + seeding).
+- **Recetas Wix:** skill `wix-headless` (`.opencode/skills/wix-headless`) y skill `wix-manage` (`.opencode/skills/wix-manage`, instalado por `npm i`; apps + seeding).
 - **Traducciones:** `wix translation push` requiere terminal interactivo (TTY) y `wix translation pull` requiere contenido ya publicado en el dashboard de Wix Multilingual; ninguno corre en un shell no interactivo.

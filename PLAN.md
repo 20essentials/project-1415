@@ -12,7 +12,7 @@ paso a paso vive en `.opencode/commands/step-N-*.md` y el backlog en `ROADMAP.md
 | Tipografía | Inter (body) + **Fraunces** (display, sustituto de arizonaFlare vía `googleFontsHref`) |
 | Backend Wix | Wix Stores (catálogo) + checkout nativo de Wix + Wix Forms (contact/newsletter) |
 | Flujo | Los comandos `step-N` reemplazan al conductor de la skill `wix-headless` (PLAN/BUILD); la skill se usa como **proveedor de recetas** (SETUP, SEED, guías astro, scripts) |
-| SKILL_ROOT | `C:\Users\amoil\.agents\skills\wix-headless` · upstream: `C:\Users\amoil\.agents\skills\wix-manage` |
+| SKILL_ROOT | `.opencode/skills/wix-headless` · upstream: `.opencode/skills/wix-manage` (instalado por `npm i`) |
 | Gestor de paquetes | **Solo npm** (`.npmrc`: `legacy-peer-deps=true` + `min-release-age=1`); crear con `scaffold.sh` (usa `npm create @wix/new`); instalar con `npm install` (ver AGENTS.md) |
 
 ## 2. Arquitectura de archivos

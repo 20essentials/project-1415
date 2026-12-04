@@ -17,7 +17,7 @@ skill para que escriba `layout.astro` (header), `navigation.astro` (navbar) e
 - **Design system:** `@DESIGN.md` — su **frontmatter YAML es la fuente canónica de
   tokens**; el body (la captura) es documentación, no se toca.
 - **Páginas hoy:** !`ls src/pages 2>/dev/null || echo "(ninguna)"` · **Comandos:** !`ls .opencode/commands`
-- SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless`
+- SKILL_ROOT = `.opencode/skills/wix-headless`
 
 ## Functionality
 
@@ -70,10 +70,10 @@ arizonaFlare (proprietaria). Roles wix: `paper`=fondo, `ink`=texto, `accent`=min
 ### 2. Proyectar tokens + pre-copias (una sola vez, idempotente)
 
 ```bash
-node "C:\Users\amoil\.agents\skills\wix-headless\scripts\emit-design-tokens.mjs" "$PWD"
+node ".opencode/skills/wix-headless/scripts/emit-design-tokens.mjs" "$PWD"
 
 mkdir -p src/styles src/utils
-T="C:\Users\amoil\.agents\skills\wix-headless\references\astro\templates"
+T=".opencode/skills/wix-headless/references/astro/templates"
 cp "$T/stores/components-stores.css" src/styles/
 cp "$T/ecom/components-ecom.css"     src/styles/
 cp "$T/stores/categories.ts"         src/utils/
@@ -86,7 +86,7 @@ cp "$T/ecom/discounts.ts"            src/utils/
 ### 3. Correr el Composer (escribe 6 archivos)
 
 ```bash
-node "C:\Users\amoil\.agents\skills\wix-headless\scripts\compose.mjs" "$PWD" <<'COMPOSE'
+node ".opencode/skills/wix-headless/scripts/compose.mjs" "$PWD" <<'COMPOSE'
 {
   "shell": {
     "heroHeadline": "Petals with teeth.",

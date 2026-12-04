@@ -13,7 +13,7 @@ variantes, cantidad y add-to-cart — lista para conectar el carrito en step-7.
 ## Contexto
 
 - **Marca:** Petals & Predators — sitio en inglés.
-- **Guía:** `C:\Users\amoil\.agents\skills\wix-headless\references\astro\stores\PRODUCT_PAGES.md`
+- **Guía:** `.opencode/skills/wix-headless/references/astro/stores/PRODUCT_PAGES.md`
   + `SHARED_WIRING.md` · **Templates base:** `references\astro\templates\stores\products\`,
   `AddToCartButton.tsx`, `ProductPurchase.tsx`.
 - **Datos:** `.wix/seeded.json → stores.products` (slugs + `variantId` para

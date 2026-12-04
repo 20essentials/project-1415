@@ -13,7 +13,7 @@ Un miembro logueado puede escribir una reseña (estrellas 1–5 + título + text
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/reviews/` (`reviews.ts`, `rating-stars.astro`), `src/pages/products/[slug].astro` (sección "What growers say", hoy solo si hay reseñas), `src/pages/account.astro` (patrón de `members.getCurrentMember` + redirect a login), `src/pages/api/bookings.ts` (patrón de API route + mapeo de errores), `src/translations.json`, `.wix/seeded.json`, `ROADMAP.md`.
 - **API (verificada en `node_modules/@wix/auto_sdk_reviews_reviews`):** `reviews.createReview(review)` exige `content` (con `rating`), `entityId` y `namespace`; la doc indica que **requiere un `author.contactId`** (contacto del autor) y que, si `authorName` va vacío, se usa el nombre del miembro. La app Wix Reviews ya está instalada (step 16). El estado de moderación por defecto lo define la config del sitio (normalmente queda pendiente de aprobación) — la reseña recién creada **no tiene por qué aparecer** en el listado público hasta aprobarse.
 

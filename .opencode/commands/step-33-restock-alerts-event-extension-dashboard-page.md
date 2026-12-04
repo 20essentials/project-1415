@@ -14,8 +14,8 @@ Crear una extensión de backend que escuche `wix.ecom.v1.order.approved`, lea li
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
-  upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
+  upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/`, `src/shared/`,
   `src/app/`, `src/pages/`, `.opencode/commands/`, `ROADMAP.md`, catálogo de productos/inventario.
 

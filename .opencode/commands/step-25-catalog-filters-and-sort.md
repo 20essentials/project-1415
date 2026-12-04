@@ -13,7 +13,7 @@ El listado (`/products`) y las páginas de categoría (`/category/[slug]`) ganan
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/product-catalog/` (`categories.ts`, `product-card.astro`, `category-rail.astro`), `src/pages/products/index.astro`, `src/pages/category/[slug].astro`, `src/shared/i18n.ts`, `src/translations.json`, `ROADMAP.md`.
 - **Restricción de la API (verificada en `node_modules/@wix/auto_sdk_stores_products-v-3`):** el spec `V3ProductQuerySpec.wql` de `productsV3.queryProducts` **solo** permite `sort` sobre `_createdDate`, `_updatedDate`, `slug` y `visible` (BOTH) y filtros sobre `_id`/`handle` (`*`, sin sort), `options._id` (`$hasAll`/`$hasSome`, sin sort) y los cuatro anteriores. **Precio, nombre y `inventory.availabilityStatus` NO son filtrables ni ordenables server-side** en Products V3. Por eso el orden/filtro de este step se resuelve en el frontmatter de Astro (SSR, sin hidratación) sobre la página ya traída. No hay que inventar un filtro WQL que la API va a rechazar.
 

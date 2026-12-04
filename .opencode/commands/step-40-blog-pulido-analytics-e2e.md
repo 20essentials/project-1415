@@ -13,7 +13,7 @@ El blog queda integrado al resto del sitio: teaser **"From the blog"** en el hom
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** el marcador `<!-- home:gift-cards -->` en `src/pages/index.astro` (los teasers de lookbook y gift cards son el patrón), `src/shared/analytics.ts` (gating de consentimiento del step 21/35 y el patrón de `ViewContent` usado en PDP), `src/features/blog/blog.ts` (`listBlogPosts`), los posts seeded del step 39 (slugs en `.wix/seeded.json`), `tests/e2e/` (convención de specs).
 - **Docs:** [Track analytics events](https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/feature-guides/track-analytics-events#track-analytics-events) (el evento viaja solo en sitio con dominio propio — el futuro step de dominio; en dev se verificará el emit interno).
 

@@ -14,9 +14,9 @@ una guía destacada en el home.
 ## Contexto
 
 - **Marca:** Petals & Predators — e-commerce en inglés.
-- **Recetas:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless`
+- **Recetas:** SKILL_ROOT = `.opencode/skills/wix-headless`
   (`references/astro/cms/CMS_FOUNDATIONS.md` para el patrón de página) · wix-manage =
-  `C:\Users\amoil\.agents\skills\wix-manage` (`references/cms/cms-schema-management.md`
+  `.opencode/skills/wix-manage` (`references/cms/cms-schema-management.md`
   para crear la colección, `references/cms/cms-data-items-crud.md` para insertar items,
   `references/media/*` para subir las imágenes).
 - **SDK:** `npm install --legacy-peer-deps @wix/data` (`@wix/essentials` y el walker

@@ -14,8 +14,8 @@ Los workshops dejan de reservarse solo con pago offline: el cliente elige un slo
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
-  upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
+  upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/workshops/bookings.ts`
   (`createWorkshopBooking` con `selectedPaymentOption: 'OFFLINE'`, `WorkshopBookingError`,
   `SITE_TIMEZONE`), `src/features/workshops/workshop-booking.tsx` (isla de reserva),

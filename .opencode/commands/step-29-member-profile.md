@@ -13,7 +13,7 @@ Un miembro logueado edita su nombre, apellido y nickname desde `/account/profile
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/pages/account.astro` (ya resuelve `member`, `displayName`, `initials`, avatar y linkea "Order history"), `src/features/account/member-avatar.ts` (`resolveMemberAvatarUrl`), `src/pages/account/orders.astro` (patrón `noindex` + 302 a login), `src/pages/api/reviews.ts` (patrón de API route + mapeo de errores), `src/translations.json`, `ROADMAP.md`.
 - **API (verificar en `node_modules/@wix/auto_sdk_members_members`):** `members.updateMember(_id, { contact: { firstName, lastName }, profile: { nickname } })` (el shape exacto de `UpdateMember` puede exigir solo los campos a cambiar). El objeto `Member` trae `contact.firstName/lastName`, `profile.nickname` y `profile.photo`. `getCurrentMember({ fieldsets: ['FULL'] })` es la fuente del miembro — el `_id` nunca se toma del request.
 - **Avatar:** la **subida** de foto requiere el flujo de archivos del Member Avatar app (fuera de alcance de este paso); se mantiene la **visualización** actual con `resolveMemberAvatarUrl`. Dejar el punto explícito en las notas.

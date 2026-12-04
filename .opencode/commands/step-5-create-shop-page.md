@@ -13,7 +13,7 @@ El catálogo navegable: grid de productos en `/products`, páginas de categoría
 ## Contexto
 
 - **Marca:** Petals & Predators — sitio en inglés.
-- **Guía:** `C:\Users\amoil\.agents\skills\wix-headless\references\astro\stores\CATEGORY_PAGES.md`
+- **Guía:** `.opencode/skills/wix-headless/references/astro/stores/CATEGORY_PAGES.md`
   + `SHARED_WIRING.md` · **Templates base** (adaptar, no copiar crudo):
   `references\astro\templates\stores\CategoryRail.astro`, `ProductCard.astro`,
   `categories.ts` (ya en `src/utils/`).

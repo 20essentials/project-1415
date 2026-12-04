@@ -18,7 +18,7 @@ Un taller **solo** se puede reservar como `offline` (CONFIRMED sin pago) si su s
   - Comportamiento de Wix al recibir `selectedPaymentOption: OFFLINE` para un servicio con `inPerson: false` = **needs_validation** → se resuelve en este paso con probe documentado.
   - El fallback automático a offline ante errores de checkout (`src/features/workshops/workshop-booking.tsx:267-274`) hereda el mismo problema, y `src/pages/services/[slug].astro:181` hardcodea `allowOnlinePayment={true}` ignorando la config real.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/workshops/bookings.ts` (tipo `Workshop`, `listWorkshop`, `createWorkshopBooking`, códigos de error), `src/pages/api/bookings.ts` (`ERROR_STATUS`), `src/features/workshops/workshop-booking.tsx` (props `allowOnlinePayment`, rama fallback), `src/pages/services/[slug].astro` (~181), `tests/features/workshops/bookings.test.ts`, `tests/e2e/bookings.spec.ts`.
 
 ## Functionality

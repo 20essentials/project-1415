@@ -13,7 +13,7 @@ navbar, y checkout redirigiendo al checkout alojado de Wix + página de agradeci
 ## Contexto
 
 - **Marca:** Petals & Predators — sitio en inglés.
-- **Guía:** `C:\Users\amoil\.agents\skills\wix-headless\references\ecom\INSTRUCTIONS.md`
+- **Guía:** `.opencode/skills/wix-headless/references/ecom/INSTRUCTIONS.md`
   · **Templates base:** `references\astro\templates\ecom\` (`cart.astro`, `CartView.tsx`,
   `CartBadge.tsx`, `thank-you.astro`; `discounts.ts` ya está en `src/utils/`).
 - **Datos:** Current Cart API (`@wix/ecom`); el carrito vive en Wix (no en localStorage).

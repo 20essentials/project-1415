@@ -13,9 +13,9 @@ fotos y productos destacados, más un CTA desde el home y un link en el nav.
 ## Contexto
 
 - **Marca:** Petals & Predators — e-commerce en inglés.
-- **Recetas:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless`
+- **Recetas:** SKILL_ROOT = `.opencode/skills/wix-headless`
   (`references/astro/cms/CMS_FOUNDATIONS.md`) · wix-manage =
-  `C:\Users\amoil\.agents\skills\wix-manage` (`references/cms/cms-schema-management.md`,
+  `.opencode/skills/wix-manage` (`references/cms/cms-schema-management.md`,
   `references/cms/cms-data-items-crud.md`, `references/media/*`).
 - **SDK:** `@wix/data` (instalado en step-11) y `@wix/essentials`; imágenes con
   `src/utils/wix-image.ts` y productos con `productsV3` (`@wix/stores`).

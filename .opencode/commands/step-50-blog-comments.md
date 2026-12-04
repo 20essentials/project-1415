@@ -18,7 +18,7 @@ lo permite), con moderación humana vía estado HIDDEN.
   × 3 idiomas). Los comentarios dan vida social al Journal con backend ya montado.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless`.
 - **API a confirmar ANTES de codificar (paso 1 de Functionality):** Wix Comments
   (`wix.comments.ng.v1`) está confirmado para lectura: `POST /comments/v1/comments/query-cursor`
   y `POST /comments/v1/comments/count` con `appId` del Blog + filtro pertinente

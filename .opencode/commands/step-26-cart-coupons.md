@@ -13,7 +13,7 @@ El carrito acepta un código de cupón: se aplica al carrito actual de Wix, mues
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/cart/` (`cart-view.tsx`, `cart-badge.tsx`, `discounts.ts`), `src/pages/cart.astro`, `src/shared/analytics.ts`, `src/translations.json`, `ROADMAP.md`.
 - **API (verificada en `node_modules/@wix/auto_sdk_ecom_cart-v-2`):** `currentCart.addCouponToCurrentCart({ coupon: { code } })` y `currentCart.removeCouponFromCurrentCart({ couponId })`; ambos devuelven `{ cart }`. El carrito trae `coupons: V2Coupon[]` (`_id`, `code`) y `summary: CartSummary` con `discounts?: Discount[]` (cada uno con `couponCode`/`couponId` según corresponda) y montos. Solo se soporta **un** cupón por carrito. Los errores de aplicación llegan como `applicationError.code` (`INVALID_COUPON_CODE`, `COUPON_NOT_FOUND_IN_CART`, `COUPON_ALREADY_EXISTS`, `INVALID_COUPON_STATUS`, y el caso "cupón no aplicable a gift cards").
 

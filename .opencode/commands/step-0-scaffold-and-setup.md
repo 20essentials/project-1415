@@ -15,7 +15,7 @@ autenticada, proyecto scaffolded y aplanado en CWD, dependencias instaladas con
 ## Contexto
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado actual:** !`ls src/pages 2>/dev/null || echo "(sin proyecto aún)"` · !`ls .opencode/commands`
 
 ## Functionality
@@ -27,7 +27,7 @@ autenticada, proyecto scaffolded y aplanado en CWD, dependencias instaladas con
    `login` imprime URL + código en stderr y espera el flujo del browser. No continúes sin sesión activa.
 2. **Scaffold** (desde CWD, crea subdir y lo aplana en CWD — un solo `.wix/`):
    ```bash
-   bash "C:\Users\amoil\.agents\skills\wix-headless\scripts\scaffold.sh" "petals-predators" "Petals & Predators" --frontend astro
+   bash ".opencode/skills/wix-headless/scripts/scaffold.sh" "petals-predators" "Petals & Predators" --frontend astro
    ```
    (Corre `npm create @wix/new@latest headless --business-name "Petals & Predators" --folder-name petals-predators --site-template --no-publish --skip-install` + flatten. Exit ≠ 0 → muestra stderr y detente.)
 3. **Instalar dependencias** — npm (`.npmrc` aplica `legacy-peer-deps`):

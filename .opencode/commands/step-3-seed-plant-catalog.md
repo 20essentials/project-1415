@@ -13,10 +13,10 @@ variantes), imágenes, y el handoff `.wix/seeded.json` que leerán los pasos de 
 ## Contexto
 
 - **Marca:** Petals & Predators — plantas carnívoras + flores, sitio en inglés.
-- **Recetas:** wix-manage = `C:\Users\amoil\.agents\skills\wix-manage` (usa
+- **Recetas:** wix-manage = `.opencode/skills/wix-manage` (usa
   `references\stores\setup-online-store-catalog-v3.md` y
   `references\stores\bulk-create-products-with-options.md`) · SKILL_ROOT =
-  `C:\Users\amoil\.agents\skills\wix-headless`.
+  `.opencode/skills/wix-headless`.
 - **Comandos:** !`ls .opencode/commands` · ¿ya seeded? !`ls .wix/seeded.json 2>/dev/null || echo "(aún sin sembrar)"`
 
 ## Functionality
@@ -24,7 +24,7 @@ variantes), imágenes, y el handoff `.wix/seeded.json` que leerán los pasos de 
 ### 1. Preparación frontend (idempotente)
 
 ```bash
-bash "C:\Users\amoil\.agents\skills\wix-headless\scripts\seed-utilities.sh" --template astro
+bash ".opencode/skills/wix-headless/scripts/seed-utilities.sh" --template astro
 ```
 
 ### 2. Catálogo (recetas wix-manage)
@@ -53,7 +53,7 @@ paralelas y asignar productos.
    ```bash
    echo '{"siteId":"'"$SITE_ID"'","model":"google:4@2","projectDir":"'"$PWD"'","images":[
      {"key":"<productId-or-hero>","positivePrompt":"…","width":1024,"height":1024}, …
-   ]}' | WIX_TOKEN="$TOKEN" node "C:\Users\amoil\.agents\skills\wix-headless\scripts\generate-images.mjs"
+   ]}' | WIX_TOKEN="$TOKEN" node ".opencode/skills/wix-headless/scripts/generate-images.mjs"
    ```
 3. Adjuntar los URLs a cada entidad siguiendo `references/images/INSTRUCTIONS.md`
    (fase entity PATCH). Si la generación falla o no hay créditos: deja los

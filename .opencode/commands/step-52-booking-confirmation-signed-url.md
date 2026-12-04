@@ -17,7 +17,7 @@ description: Step 52 — Booking confirmation con URL firmada (HMAC) · Petals &
   - `booking-confirmation.astro:18-19` acepta `?status=CONFIRMED` sin firma → recibo falso en el dominio real (informational, se cierra gratis con este gate).
 - **Fix mínimo (smallest effective source fix):** HMAC-SHA256 sobre `id|service|start|end` con secreto server-side, verificado en la página **antes** de cualquier query elevada o render; sin firma válida → estado "missing" existente (no se consulta nada).
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/pages/api/bookings.ts` (paths offline/online y `thankYouPageUrl` ~línea 92), `src/features/workshops/workshop-booking.tsx` (armado de URL de confirmación ~líneas 284-291 y tipo `BookingResponse`), `src/pages/booking-confirmation.astro`, schema de env en `astro.config.mjs` (`envField`), `tests/e2e/bookings.spec.ts` (mock de `/api/bookings`).
 
 ## Functionality

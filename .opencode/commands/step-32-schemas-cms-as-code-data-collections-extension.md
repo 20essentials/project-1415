@@ -14,8 +14,8 @@ Codificar las colecciones CMS usadas por el sitio (`care-guides`, `lookbook`, `w
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
-  upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
+  upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/`, `src/shared/`,
   `src/app/`, `src/pages/`, `.opencode/commands/`, `ROADMAP.md`, `.wix/seeded.json`,
   `src/features/journal/`, `src/features/lookbook/`, `src/features/wishlist/`.

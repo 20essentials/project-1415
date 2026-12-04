@@ -13,7 +13,7 @@ Activar el pack `gift-cards` (actualmente en `disabledPacks`) para exponer una l
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/pages/`, `src/components/`, `.opencode/commands/`, `ROADMAP.md`, `src/wix/apps.ts`, `src/i18n/translations.json`, `src/config/site.ts`, `src/pages/index.astro`.
 
 ## Functionality

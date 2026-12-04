@@ -13,7 +13,7 @@ Añadir overlay de búsqueda de productos en el nav (atclado a `/`) que usa `que
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/components/nav*.astro`, `src/layouts/BaseLayout.astro`, `src/utils/products.ts`, `src/utils/category.ts` (si aplica), `src/i18n/translations.json`, `ROADMAP.md`. Ya existe `queryProducts` en utils (step 5/6).
 
 ## Functionality

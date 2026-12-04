@@ -16,8 +16,8 @@ categorías.
 ## Contexto
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
-  upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
+  upstream `.opencode/skills/wix-manage`.
 - Estado previo: 12 posts en (step 39) + la app Blog ya instalada (step 38).
 
 ## Docs

@@ -12,6 +12,15 @@ z---just-for-me.txt
 # temporary files for opencode
 /.tmp/
 
+# Wix skills instaladas por `npm i` desde @wix/agent-skills
+.opencode/skills/wix-app/
+.opencode/skills/wix-design-system/
+.opencode/skills/wix-docs/
+.opencode/skills/wix-headless-templates/
+.opencode/skills/wix-manage/
+.opencode/skills/wix-readme/
+.opencode/skills/.installed-skills.json
+
 # build output
 dist/
 .wix.config.json

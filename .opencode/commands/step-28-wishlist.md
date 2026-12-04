@@ -13,7 +13,7 @@ Un miembro logueado guarda productos en una lista de favoritos (corazón en la c
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/product-catalog/` (`product-card.astro`, `product-purchase.tsx`), `src/pages/products/[slug].astro`, `src/pages/account.astro` + `src/pages/account/orders.astro` (patrón `getCurrentMember` + 302 a login), `src/features/account/member-avatar.ts`, `src/pages/api/reviews.ts` (patrón de API route), `src/translations.json`, `.wix/seeded.json`, `ROADMAP.md`.
 - **API (verificar en `node_modules/@wix/data/build/es/index.d.mts`):** `@wix/data` exporta `items` (data items CRUD: `insert`, `query`, `remove`, …) sobre las colecciones del CMS y `collections` (`@wix/auto_sdk_data_collections`) para crearlas. Las colecciones del CMS **no** son escribibles por el visitante: las lecturas/escrituras van en código de servidor con `auth.elevate(...)`, siempre filtrando por el miembro actual (nunca por params del cliente). El dueño de cada fila se identifica con `member._id` (`getCurrentMember`).
 

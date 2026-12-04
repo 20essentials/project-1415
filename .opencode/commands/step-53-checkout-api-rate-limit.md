@@ -15,7 +15,7 @@ Los tres POST de checkout sin auth (`/api/donations/checkout`, `/api/club/checko
 - **Hallazgo de seguridad (revisión `security-audit`, `needs_validation`):** esos endpoints crean carts / redirect sessions / bookings vía `auth.elevate` sin ningún throttling en el repo; falta el dato exacto de si **Wix aplica rate limit o quota upstream** a esas llamadas elevadas de visitante. Si no lo aplica, un script anónimo consume cuota y contamina datos (carts/reservas basura) sin autenticación.
 - **Decisión de diseño:** validar primero (docs/config del sitio, **sin** burst-probeo contra el backend compartido de producción) y solo entonces decidir la altura del throttle local. El throttle local es *best-effort*: en memoria por instancia.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** **no existe** `src/middleware.ts` (se crea); schema de env en `astro.config.mjs`; las tres rutas en `src/pages/api/`; patrones de error ya manejados en las islas (`donate-form.tsx`, `plan-checkout.tsx`, `workshop-booking.tsx`).
 
 ## Functionality

@@ -13,7 +13,7 @@ Re-auditar Lighthouse sobre el sitio **publicado** (cierre del pendiente del ste
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `docs/performance-audit.md` (baseline del step 22: `/` 39 perf / CLS 0.189 / 12.5 MB, etc.), `src/features/home/scroll-world.astro` (`world.connectors` = 5 rutas `/videos/vN.mp4` + `null`, reserva pre-paint de altura), `src/features/home/scroll-world.js` (engine), `public/videos/` (v1–v5, **~53 MB**), `public/world/*.webp` (posters, ~1.9 MB), `ROADMAP.md`.
 - **URL publicada (step 23):** `https://petals-d960960gm-0609.wix-site-host.com` (preview `dcpyuf-…`, alias `hbinsl-…`). Lighthouse solo es fiable en el sitio **publicado**, no en `wix dev`.
 - **Engine (`scroll-world.js`):** `loadClip(s)` **ya es lazy por tramo** (`if (y > s.start - 1.6*vh && y < s.end + 1.6*vh) loadClip(s)`, línea ~182) y bajo `prefers-reduced-motion` no carga clips. Existe soporte `connectorsMobile` (`s.clipM`) y `primeVideo` para iOS. **No** reescribir el engine; el foco es el **peso del archivo** y, opcional, afinar el margen.

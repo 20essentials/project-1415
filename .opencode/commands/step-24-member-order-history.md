@@ -13,7 +13,7 @@ Los miembros logueados ven su historial de órdenes de tienda (`/account/orders`
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/features/account/` (barrel + `member-avatar.ts`), `src/pages/account.astro` (patrón de redirect a login + perfil), `src/features/cart/`, `.wix/seeded.json`, `ROADMAP.md`.
 - **Seguridad (el riesgo que motivó el delay de este item):** no existe API member-scoped de órdenes de Stores en headless (solo Pricing Plans tiene `GET /pricing-plans/v2/member/orders`). `orders.searchOrders()` (`@wix/ecom`) es admin-level: requiere `auth.elevate()` con scope `ECOM.READ_ORDERS`. El step entero está diseñado para que ese poder **nunca salga del servidor** ni permita leer órdenes ajenas.
 

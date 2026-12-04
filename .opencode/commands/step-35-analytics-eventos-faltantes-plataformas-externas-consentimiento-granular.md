@@ -14,8 +14,8 @@ Completar eventos de analytics faltantes (`Purchase`, `Schedule`, `AddProductImp
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
-  upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
+  upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/shared/analytics.ts`, `src/shared/consent.ts`,
   `src/features/consent/`, `src/app/layout.astro`, `src/pages/thank-you.astro`,
   `src/pages/booking-confirmation.astro`, `src/pages/cart.astro`, `src/pages/products/`,

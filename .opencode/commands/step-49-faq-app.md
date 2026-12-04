@@ -18,7 +18,7 @@ anchor/link por pregunta (deep-linkable para SEO y para responder desde Smart Ch
   "¿cuánta luz necesita una Dionaea?") y refuerza SEO con preguntas indexables.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
   skill `wix-manage` (apps + seeding).
 - **Estado (inspeccionar antes de empezar):** `src/features/`, `src/shared/`,
   `src/app/`, `src/pages/`, `.wix/seeded.json`, patrón de instalación de apps de los

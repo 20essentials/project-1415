@@ -13,9 +13,9 @@ formulario de contacto real en Wix Forms y las secciones ancla que promete el fo
 ## Contexto
 
 - **Marca:** Petals & Predators — sitio en inglés.
-- **Guía forms:** `C:\Users\amoil\.agents\skills\wix-headless\references\forms\INSTRUCTIONS.md`
+- **Guía forms:** `.opencode/skills/wix-headless/references/forms/INSTRUCTIONS.md`
   (scopes seed/components/pages; page wiring en `references\astro\forms\CONTACT_FORM.md`)
-  · **Receta de form:** `C:\Users\amoil\.agents\skills\wix-manage\references\forms\create-form.md`.
+  · **Receta de form:** `.opencode/skills/wix-manage/references/forms/create-form.md`.
 - **App Wix Forms** ya se instaló en step-0 — no la reinstales.
 - **Comandos:** !`ls .opencode/commands` · **Páginas hoy:** !`ls src/pages 2>/dev/null`
 

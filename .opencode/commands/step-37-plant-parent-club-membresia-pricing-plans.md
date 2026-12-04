@@ -14,8 +14,8 @@ Existir como membresía real: `/club` muestra los planes mensual/anual, la compr
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` +
   `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` ·
-  upstream `C:\Users\amoil\.agents\skills\wix-manage`.
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` ·
+  upstream `.opencode/skills/wix-manage`.
 - **Estado (inspeccionar antes de empezar):** `src/pages/journal/index.astro`,
   `src/pages/journal/[slug].astro`, `src/features/journal/journal.ts` (colección
   `care-guides` + `queryGuides`), `src/pages/account.astro`, `src/pages/api/`,

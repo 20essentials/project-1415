@@ -13,7 +13,7 @@ Añadir formulario de newsletter usando Wix Forms (crear formulario "Newsletter"
 
 - **Marca:** Petals & Predators — e-commerce en inglés de plantas carnívoras + flores.
 - **Design system:** `DESIGN.md` (frontmatter = tokens) + `.wix/design-tokens.css` + `src/styles/global.css`.
-- **Recetas Wix:** SKILL_ROOT = `C:\Users\amoil\.agents\skills\wix-headless` · upstream `C:\Users\amoil\.agents\skills\wix-manage` (referencia: `references/forms/create-form.md`).
+- **Recetas Wix:** SKILL_ROOT = `.opencode/skills/wix-headless` · upstream `.opencode/skills/wix-manage` (referencia: `references/forms/create-form.md`).
 - **Estado (inspeccionar antes de empezar):** `src/components/footer.astro`, `src/utils/forms.ts` (o `src/utils/wix-forms.ts`), `src/i18n/translations.json`, `.wix/seeded.json` (para ver forms existentes), `ROADMAP.md`.
 
 ## Functionality
