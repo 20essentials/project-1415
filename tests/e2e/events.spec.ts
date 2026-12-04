@@ -1,23 +1,26 @@
 import { test, expect } from '@playwright/test';
-// Seeded Events (see .wix/seeded.json → events): Open Day (RSVP, free) and
-// Guided Tour (ticketed, EUR 8). Assertions cover this repo's SSR pages and
-// rendered chrome only — registration itself is covered by unit tests, since
-// it writes real Wix-side data we don't control.
+// Seeded Events (see .wix/seeded.json → events). The two future ones are the
+// only ones the listing can show (it filters UPCOMING/STARTED); the older ones
+// stay reachable by slug for the detail-page tests. Assertions cover this
+// repo's SSR pages and rendered chrome only — registration itself is covered by
+// unit tests, since it writes real Wix-side data we don't control.
 const OPEN_DAY = 'open-day-meet-the-predators';
 const TOUR = 'guided-tour-of-the-greenhouse-1';
+const UPCOMING_RSVP = 'petals-predators-60th-anniversary';
+const UPCOMING_TICKET = 'spring-repotting-workshop';
 
 test.describe('events', () => {
-  test('the listing shows both seeded events with their mode badges', async ({ page }) => {
+  test('the listing shows the upcoming seeded events with their mode badges', async ({ page }) => {
     const response = await page.goto('/events');
     expect(response?.status()).toBe(200);
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Events');
-    await expect(page.getByRole('heading', { name: 'Open Day: Meet the Predators' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Guided Tour of the Greenhouse' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Petals & Predators 60th Anniversary' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Spring Repotting Workshop' })).toBeVisible();
 
-    const freeCard = page.locator('a[href^="/events/open-day"]');
+    const freeCard = page.locator(`a[href^="/events/${UPCOMING_RSVP}"]`);
     await expect(freeCard.getByText('Free', { exact: true })).toBeVisible();
-    const ticketCard = page.locator(`a[href^="/events/${TOUR}"]`);
+    const ticketCard = page.locator(`a[href^="/events/${UPCOMING_TICKET}"]`);
     await expect(ticketCard.getByText(/Ticket/)).toBeVisible();
   });
 
@@ -51,7 +54,7 @@ test.describe('events', () => {
     expect(response?.status()).toBe(200);
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page.getByRole('heading', { name: /Open Day: Meet the Predators/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Spring Repotting Workshop/i })).toBeVisible();
 
     const detail = await page.goto(`/es/events/${OPEN_DAY}`);
     expect(detail?.status()).toBe(200);
