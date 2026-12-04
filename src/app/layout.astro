@@ -4,6 +4,7 @@ import Header from './header.astro';
 import Footer from './footer.astro';
 import ConsentBanner from '@/features/consent/consent-banner.astro';
 import ConsentBootstrap from '@/features/consent/consent-bootstrap.astro';
+import GsapMotion from '@/shared/motion/gsap-motion.astro';
 import { SmartChat } from '@/features/smart-chat/smart-chat';
 import { members } from '@wix/members';
 import { currentLanguage } from '@/shared/i18n';
@@ -63,6 +64,7 @@ const siteCopyData = serializeSiteCopyForClient();
     </main>
     <Footer />
     <ConsentBanner />
+    <GsapMotion />
     {!noindex && <SmartChat client:idle transition:persist="smart-chat" />}
     <script>
       import { mountSmoothScroll } from '@/shared/smooth-scroll';

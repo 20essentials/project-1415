@@ -177,10 +177,11 @@ try {
 
       {
         categories.length > 0 ? (
-          <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          <div class="mt-12 grid gap-6 sm:grid-cols-2" data-gsap-stagger>
             {categories.map((category) => (
               <a
                 href={localize(`/category/${category.slug}`)}
+                data-gsap-item
                 class="group flex items-center justify-between gap-6 rounded-lg border border-rule bg-paper-warm p-8 transition-colors duration-700 ease-fluid hover:border-accent/40"
               >
                 <span>
@@ -208,10 +209,10 @@ try {
     <div class="mx-auto max-w-3xl">
       <p class="text-xs font-medium tracking-widest text-accent uppercase">{t('home.faq')}</p>
       <h2 class="mt-3 font-display text-3xl sm:text-4xl">{t('home.good-to-know')}</h2>
-      <div class="mt-10 flex flex-col gap-2">
+      <div class="mt-10 flex flex-col gap-2" data-gsap-stagger>
         {
           site.faqs.map((faq) => (
-            <details class="faq rounded-lg border border-rule bg-paper px-6">
+            <details class="faq rounded-lg border border-rule bg-paper px-6" data-gsap-item>
               <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 font-display text-lg text-ink">
                 {t(faq.q)}
                 <span class="faq-icon text-xl text-accent" aria-hidden="true">
@@ -295,9 +296,9 @@ try {
       <section class="relative z-2 bg-paper px-4 pb-24 text-ink sm:px-8 lg:px-20 lg:pb-32">
         <div class="mx-auto max-w-6xl">
           <h2 class="font-display text-3xl leading-tight sm:text-4xl">{t('reviews.sectionTitle')}</h2>
-          <ul class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" data-gsap-stagger>
             {featuredReviews.map((review) => (
-              <li>
+              <li data-gsap-item>
                 <SpotlightCard
                   client:visible
                   className="flex h-full flex-col gap-4 rounded-md border border-rule bg-paper-warm p-6"
